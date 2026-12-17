@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143f39">
+  <title>Daily Language Tutor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead"><div class="shell brand"><span class="mark" aria-hidden="true">D</span><span>Daily Language Tutor</span><span class="badge">Team review</span></div></header>
+  <main class="shell">
+    <section class="intro"><p class="eyebrow">EVERYDAY LANGUAGE PRACTICE</p><h1>Speak with confidence.</h1><p>Explore useful words and real-life sentences in English, Tamil and Telugu.</p></section>
+    <section class="controls" aria-label="Lesson settings">
+      <label>Learning direction<select id="direction"><option>English → Tamil</option><option>English → Telugu</option><option>Telugu → Tamil</option><option>Tamil → Telugu</option></select></label>
+      <label>Daily situation<select id="topic"></select></label>
+    </section>
+    <nav class="tabs" aria-label="Study mode"><button id="learnTab" aria-pressed="true">Learn</button><button id="practiceTab" aria-pressed="false">Practice</button><button id="mekoTab" aria-pressed="false">Meko</button><button id="auditTab" aria-pressed="false">Audit</button></nav>
+    <section id="content" aria-live="polite"><p>Loading lessons…</p></section>
+    <footer>Team review edition · Pronunciations are approximate. Practice results stay in this browser.</footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
