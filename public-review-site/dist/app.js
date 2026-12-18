@@ -116,22 +116,41 @@ const learningAgent = {
   load(scope) {
     try { return JSON.parse(localStorage.getItem(scope) || '[]'); } catch { return []; }
   },
-  update(scope, questions, answers, target) {
+  update(scope, questions, missed) {
     const active = new Set(this.load(scope));
-    questions.forEach((q,i) => {
-      if (answers.get('q'+i) === q.row[target]) active.delete(itemKey(q.row));
-      else active.add(itemKey(q.row));
-    });
-    try { localStorage.setItem(scope, JSON.stringify([...active])); } catch {}
+    for (const q of questions) active.delete(itemKey(q.row));
+    for (const row of missed) active.add(itemKey(row));
+    try { localStorage.setItem(scope, JSON.stringify([...active])); return true; }
+    catch { return false; }
   }
 };
 const plannerAgent = {
   plan(rows, active) {
     const missed = new Set(active);
-    return shuffled(rows).sort((a,b) => Number(!missed.has(itemKey(a))) - Number(!missed.has(itemKey(b)))).slice(0,10);
+    return [...rows].sort((a,b) => Number(!missed.has(itemKey(a))) - Number(!missed.has(itemKey(b)))).slice(0,10);
   }
 };
-function renderPractice() {
+function showPlan(parent, baseline, review, from) {
+  const plan = plannerAgent.plan(baseline, review);
+  const section = el('section', undefined, 'handoff');
+  section.append(el('h3','How memory shapes your next round'));
+  section.append(el('p',review.length ? 'Both lists start with the same shuffle. The planner moves review items to the front.' : 'Your review list is empty, so the planner keeps the shuffled order.', 'muted'));
+  const pair = el('div', undefined, 'grid');
+  for (const [title, list] of [['Without memory', baseline], ['With memory', plan]]) {
+    const card = el('div', undefined, 'card');
+    const order = el('ol');
+    for (const row of list.slice(0,3)) {
+      const li = el('li',row[from]);
+      if (review.includes(itemKey(row))) li.append(el('strong',' · Review','review-tag'));
+      order.append(li);
+    }
+    card.append(el('h3',title),order);
+    pair.append(card);
+  }
+  section.append(pair, el('p','First three questions shown. Review history stays in this browser for this topic, language direction and practice type.', 'muted'));
+  parent.append(section);
+}
+function renderPractice(order) {
   const bar = el('div', undefined, 'toolbar');
   bar.append(el('h2', 'Practice · ' + selected().name));
   const chips = el('div', undefined, 'chips');
@@ -143,7 +162,7 @@ function renderPractice() {
   const scope = 'daily-tutor-learning:' + JSON.stringify([direction.value,selected().name,kind]);
   const active = learningAgent.load(scope);
   if (active.length) content.append(el('p','Your planner prioritises previous mistakes in this practice.','notice'));
-  questions = plannerAgent.plan(rows, active).map(row => ({
+  questions = plannerAgent.plan(order || shuffled(rows), active).map(row => ({
     row, options: shuffled([row[to], ...shuffled(pool.filter(v => v !== row[to])).slice(0,3)])
   }));
   const form = el('form', undefined, 'quiz');
@@ -163,19 +182,28 @@ function renderPractice() {
     event.preventDefault();
     const data = new FormData(form);
     const missed = assessmentAgent.assess(questions, data, to);
-    learningAgent.update(scope, questions, data, to);
+    const saved = learningAgent.update(scope, questions, missed);
     const score = questions.length - missed.length;
     result.replaceChildren(el('p', 'Score · ' + score + '/' + questions.length, 'notice'));
-    result.append(el('p','Mistakes updated in this browser for your next practice.','muted'));
-    const explanation = el('details');
-    explanation.append(el('summary','Explain this decision'));
-    explanation.append(el('p', 'Planner — prioritised ' + active.length + ' previously recorded mistake(s) when selecting questions.'));
-    explanation.append(el('p', 'Assessment — ' + score + ' of ' + questions.length + ' answers matched.'));
-    explanation.append(el('p', 'Learning — updated your review list in this browser.'));
-    result.append(explanation);
+    const review = learningAgent.load(scope);
+    const baseline = shuffled(rows);
+    const retried = questions.filter(q => active.includes(itemKey(q.row)));
+    const cleared = retried.filter(q => !missed.includes(q.row)).length;
+    const flow = el('div',undefined,'agent-flow');
+    for (const [name, detail] of [
+      ['1 · Assessment', missed.length + ' missed this round'],
+      ['2 · Learning', saved ? (retried.length ? cleared + ' of ' + retried.length + ' retries correct' : 'Review list saved') : 'Could not save in this browser'],
+      ['3 · Planner', review.length + ' to review next']
+    ]) {
+      const step = el('div'); step.append(el('strong',name),el('div',detail)); flow.append(step);
+    }
+    result.append(flow);
+    showPlan(result, baseline, review, from);
+    submit.disabled = true;
+    for (const radio of form.querySelectorAll('input')) radio.disabled = true;
     if (missed.length) result.append(renderCards(missed));
     try { localStorage.setItem('daily-tutor-last-score', JSON.stringify({direction:direction.value,topic:selected().name,score,total:questions.length})); } catch {}
-    result.append(button('Try another practice', render));
+    result.append(button('Try another practice', () => { content.replaceChildren(); renderPractice(baseline); content.scrollIntoView(); }));
     result.scrollIntoView({block:'nearest'});
   });
   content.append(form);
@@ -183,6 +211,8 @@ function renderPractice() {
 function renderMeko() {
   content.append(el('h2','Meko integration'));
   content.append(el('p','The public audit reads synthetic decision artifacts from Meko. Personal practice progress stays in your browser. The local tutor can save and recall progress in your private Meko datapack.','notice'));
+  content.append(el('h3','How three agents share a review list'),el('p','Assessment identifies missed translations. Learning saves those items and removes correct retries. The planner reads that list before choosing your next questions.'));
+  content.append(button('Try it in Practice', () => { view = 'practice'; render(); }));
   const status = el('p','');
   content.append(button('Check live Meko connection', async () => {
     status.textContent = 'Connecting to Meko…';
