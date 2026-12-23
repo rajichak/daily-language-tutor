@@ -4,6 +4,16 @@ import streamlit as st
 from meko_service import call_meko
 from tutor_agents import AssessmentAgent, LessonPlannerAgent, LearningAgent, scope_key
 from decision_trace import append_trace, make_trace
+from traced_workflow import create_job, run_job
+
+
+def resume_workflow(job_id):
+    try:
+        with st.spinner('Saving the workflow to Meko…'):
+            return run_job(job_id)['next'] == 'done'
+    except Exception:
+        st.warning('Meko could not finish this workflow. Its checkpoint is kept locally for retry.')
+        return False
 
 
 def show_adaptive_practice(learner, direction, lesson, kind, rows, source, target):
@@ -66,10 +76,10 @@ def show_adaptive_practice(learner, direction, lesson, kind, rows, source, targe
                                assessment, state['active'], review)
             append_trace(trace)
             state['trace'] = trace
-            record = learning.record(scope, state['active'], assessment, rows)
-            state['pending'] = record
-            saved = call_meko('save', record)
-            state['saved'] = saved is not None
+            job_id = create_job(rows, round_history, answers, target, lesson, direction, scope, review)
+            # The visible quiz may include all rows; the review planner limits its own selection.
+            state['pending'] = job_id
+            state['saved'] = resume_workflow(job_id)
             if state['saved']:
                 state.pop('pending', None)
             state[round_key + ':result'] = (assessment.score, assessment.total, assessment.missed)
@@ -93,7 +103,7 @@ def show_adaptive_practice(learner, direction, lesson, kind, rows, source, targe
         elif state.get('pending'):
             st.warning('Progress is kept in this session until Meko saves successfully.')
             if st.button('Retry saving to Meko', key=round_key + ':retry'):
-                if call_meko('save', state['pending']) is not None:
+                if resume_workflow(state['pending']):
                     state['saved'] = True
                     state.pop('pending', None)
                     st.rerun()

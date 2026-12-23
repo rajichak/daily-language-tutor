@@ -1,0 +1,1238 @@
+[
+  {
+    "id": "765576e8-0a10-410b-b4ae-2db3b82c7096",
+    "time": "2026-12-16T18:18:25.905522+00:00",
+    "lesson": "Making plans",
+    "direction": "English → Tamil",
+    "input": {
+      "previous_mistakes": [],
+      "answers": [
+        "கடைசி நேரத்தில் ரத்து செய்தல்",
+        "கடைசி நேரத்தில் ரத்து செய்தல்",
+        "சந்திக்கும் நேரத்தை மாற்றுதல்",
+        "என் நேர அட்டவணையைப் பார்த்தல்",
+        "நேரம் இருத்தல்",
+        "உடன் வருதல்",
+        "உங்களுக்குத் தெரிவித்தல்",
+        "பிறகு முடிவு செய்தல்"
+      ],
+      "target_column": 1
+    },
+    "planned_items": [
+      [
+        "make plans",
+        "திட்டமிடுதல்",
+        "ప్రణాళిక వేసుకోవడం"
+      ],
+      [
+        "cancel at the last minute",
+        "கடைசி நேரத்தில் ரத்து செய்தல்",
+        "చివరి నిమిషంలో రద్దు చేయడం"
+      ],
+      [
+        "change the meeting time",
+        "சந்திக்கும் நேரத்தை மாற்றுதல்",
+        "కలిసే సమయాన్ని మార్చడం"
+      ],
+      [
+        "check my schedule",
+        "என் நேர அட்டவணையைப் பார்த்தல்",
+        "నా సమయ పట్టికను చూసుకోవడం"
+      ],
+      [
+        "be available",
+        "நேரம் இருத்தல்",
+        "ఖాళీగా ఉండడం"
+      ],
+      [
+        "come along",
+        "உடன் வருதல்",
+        "కలిసి రావడం"
+      ],
+      [
+        "let you know",
+        "உங்களுக்குத் தெரிவித்தல்",
+        "మీకు తెలియజేయడం"
+      ],
+      [
+        "decide later",
+        "பிறகு முடிவு செய்தல்",
+        "తర్వాత నిర్ణయించడం"
+      ]
+    ],
+    "steps": [
+      {
+        "agent": "Planner",
+        "action": "Select practice items",
+        "reason": "Selected available items in lesson order.",
+        "item_ids": [
+          "ae2cd5af9a04ca6b",
+          "faf62edc52482dd8",
+          "a6f17bc6a7e8f406",
+          "886dae0b8b7e2621",
+          "2f95690bca2da517",
+          "4c69ebe570f4f5e6",
+          "b3c384e7571417e5",
+          "9fab61c4e9738ab7"
+        ]
+      },
+      {
+        "agent": "Assessment",
+        "action": "Check answers",
+        "reason": "7 of 8 answers matched the lesson.",
+        "missed": [
+          "ae2cd5af9a04ca6b"
+        ]
+      },
+      {
+        "agent": "Learning",
+        "action": "Update review list",
+        "reason": "Added incorrect answers and cleared correctly retried items.",
+        "active_mistakes": [
+          "ae2cd5af9a04ca6b"
+        ]
+      }
+    ],
+    "output": {
+      "score": 7,
+      "total": 8,
+      "active": [
+        "ae2cd5af9a04ca6b"
+      ]
+    }
+  },
+  {
+    "id": "329b5d01-fa41-429c-b534-f030fc24b1a4",
+    "time": "2026-12-16T18:18:25.905522+00:00",
+    "lesson": "Running late",
+    "direction": "English → Tamil",
+    "input": {
+      "previous_mistakes": [
+        "c3b6eee77aac0dc3"
+      ],
+      "answers": [
+        "திட்டமிட்ட நேரத்தைவிடத் தாமதமாதல்",
+        "திட்டமிட்ட நேரத்தைவிடத் தாமதமாதல்",
+        "போக்குவரத்து நெரிசலில் சிக்குதல்",
+        "வழியில் இருத்தல்",
+        "பத்து நிமிடங்களில் சென்றடைதல்",
+        "எதிர்பார்த்ததைவிட அதிக நேரம் எடுத்தல்",
+        "ஒருவரைக் காத்திருக்க வைத்தல்",
+        "தாமதத்திற்கு மன்னிக்கவும்"
+      ],
+      "target_column": 1
+    },
+    "planned_items": [
+      [
+        "leave early",
+        "முன்கூட்டியே கிளம்புதல்",
+        "ముందుగానే బయలుదేరడం"
+      ],
+      [
+        "run behind schedule",
+        "திட்டமிட்ட நேரத்தைவிடத் தாமதமாதல்",
+        "అనుకున్న సమయం కంటే ఆలస్యం కావడం"
+      ],
+      [
+        "get stuck in traffic",
+        "போக்குவரத்து நெரிசலில் சிக்குதல்",
+        "ట్రాఫిక్‌లో చిక్కుకోవడం"
+      ],
+      [
+        "be on the way",
+        "வழியில் இருத்தல்",
+        "దారిలో ఉండడం"
+      ],
+      [
+        "reach in ten minutes",
+        "பத்து நிமிடங்களில் சென்றடைதல்",
+        "పది నిమిషాల్లో చేరుకోవడం"
+      ],
+      [
+        "take longer than expected",
+        "எதிர்பார்த்ததைவிட அதிக நேரம் எடுத்தல்",
+        "అనుకున్నదానికంటే ఎక్కువ సమయం పట్టడం"
+      ],
+      [
+        "keep someone waiting",
+        "ஒருவரைக் காத்திருக்க வைத்தல்",
+        "ఎవరినైనా వేచి ఉండేలా చేయడం"
+      ],
+      [
+        "sorry for the delay",
+        "தாமதத்திற்கு மன்னிக்கவும்",
+        "ఆలస్యానికి క్షమించండి"
+      ]
+    ],
+    "steps": [
+      {
+        "agent": "Planner",
+        "action": "Select practice items",
+        "reason": "Included 1 previously missed item(s) first.",
+        "item_ids": [
+          "c3b6eee77aac0dc3",
+          "e91822870ced4623",
+          "b326b2996b904096",
+          "da7a3a917ecf769d",
+          "9f78cdb3baaa556b",
+          "d169b21d234f019e",
+          "13a34234e2b82aa0",
+          "45457c089dd5b9d7"
+        ]
+      },
+      {
+        "agent": "Assessment",
+        "action": "Check answers",
+        "reason": "7 of 8 answers matched the lesson.",
+        "missed": [
+          "c3b6eee77aac0dc3"
+        ]
+      },
+      {
+        "agent": "Learning",
+        "action": "Update review list",
+        "reason": "Added incorrect answers and cleared correctly retried items.",
+        "active_mistakes": [
+          "c3b6eee77aac0dc3"
+        ]
+      }
+    ],
+    "output": {
+      "score": 7,
+      "total": 8,
+      "active": [
+        "c3b6eee77aac0dc3"
+      ]
+    }
+  },
+  {
+    "id": "1e1c1164-4886-44db-b7c4-49dbccf84790",
+    "time": "2026-12-16T18:18:25.905522+00:00",
+    "lesson": "At the shop",
+    "direction": "English → Tamil",
+    "input": {
+      "previous_mistakes": [],
+      "answers": [
+        "அணிந்து பார்த்தல்",
+        "அணிந்து பார்த்தல்",
+        "இருப்பு இல்லை",
+        "வேறொரு பிராண்ட்",
+        "வேறொரு அளவில்",
+        "கடந்த வார விலை",
+        "தள்ளுபடி அளித்தல்",
+        "ரசீதைப் பத்திரமாக வைத்தல்"
+      ],
+      "target_column": 1
+    },
+    "planned_items": [
+      [
+        "compare prices",
+        "விலைகளை ஒப்பிடுதல்",
+        "ధరలను పోల్చడం"
+      ],
+      [
+        "try it on",
+        "அணிந்து பார்த்தல்",
+        "వేసుకొని చూడడం"
+      ],
+      [
+        "out of stock",
+        "இருப்பு இல்லை",
+        "స్టాక్ లేదు"
+      ],
+      [
+        "another brand",
+        "வேறொரு பிராண்ட்",
+        "మరో బ్రాండ్"
+      ],
+      [
+        "in a different size",
+        "வேறொரு அளவில்",
+        "వేరే సైజులో"
+      ],
+      [
+        "last week's price",
+        "கடந்த வார விலை",
+        "గత వారం ధర"
+      ],
+      [
+        "give a discount",
+        "தள்ளுபடி அளித்தல்",
+        "రాయితీ ఇవ్వడం"
+      ],
+      [
+        "keep the receipt",
+        "ரசீதைப் பத்திரமாக வைத்தல்",
+        "రసీదును జాగ్రత్తగా ఉంచడం"
+      ]
+    ],
+    "steps": [
+      {
+        "agent": "Planner",
+        "action": "Select practice items",
+        "reason": "Selected available items in lesson order.",
+        "item_ids": [
+          "7dfa042435239234",
+          "cbc1a35230f66069",
+          "68e828575a0ea47a",
+          "df662a1143a28d9f",
+          "f7debd66c420bdb3",
+          "60a109064790a277",
+          "23c2a9c514efe711",
+          "8d7e97a16497dbbd"
+        ]
+      },
+      {
+        "agent": "Assessment",
+        "action": "Check answers",
+        "reason": "7 of 8 answers matched the lesson.",
+        "missed": [
+          "7dfa042435239234"
+        ]
+      },
+      {
+        "agent": "Learning",
+        "action": "Update review list",
+        "reason": "Added incorrect answers and cleared correctly retried items.",
+        "active_mistakes": [
+          "7dfa042435239234"
+        ]
+      }
+    ],
+    "output": {
+      "score": 7,
+      "total": 8,
+      "active": [
+        "7dfa042435239234"
+      ]
+    }
+  },
+  {
+    "id": "ebe00594-fcb5-4def-bd49-f231ea2c3db9",
+    "time": "2026-12-16T18:18:25.906498+00:00",
+    "lesson": "Returns and refunds",
+    "direction": "English → Tamil",
+    "input": {
+      "previous_mistakes": [
+        "5143a4069094b31e"
+      ],
+      "answers": [
+        "பொருளைத் திருப்பிக் கொடுத்தல்",
+        "பொருளைத் திருப்பிக் கொடுத்தல்",
+        "வேறொரு அளவுக்கு மாற்றுதல்",
+        "பணத்தைத் திருப்பிக் கேட்பது",
+        "வந்தபோதே சேதமடைந்தது",
+        "வாங்கியதற்கான சான்று",
+        "பணத் திருப்பத்தின் நிலை",
+        "திருப்பித் தரும் விதிமுறை"
+      ],
+      "target_column": 1
+    },
+    "planned_items": [
+      [
+        "money back",
+        "பணம் திரும்பக் கிடைத்தல்",
+        "డబ్బు తిరిగి రావడం"
+      ],
+      [
+        "return an item",
+        "பொருளைத் திருப்பிக் கொடுத்தல்",
+        "వస్తువును తిరిగి ఇవ్వడం"
+      ],
+      [
+        "exchange it for another size",
+        "வேறொரு அளவுக்கு மாற்றுதல்",
+        "వేరే సైజుకు మార్చుకోవడం"
+      ],
+      [
+        "request a refund",
+        "பணத்தைத் திருப்பிக் கேட்பது",
+        "డబ్బు వాపసు కోరడం"
+      ],
+      [
+        "damaged on arrival",
+        "வந்தபோதே சேதமடைந்தது",
+        "వచ్చేసరికే దెబ్బతింది"
+      ],
+      [
+        "proof of purchase",
+        "வாங்கியதற்கான சான்று",
+        "కొన్నట్లు రుజువు"
+      ],
+      [
+        "refund status",
+        "பணத் திருப்பத்தின் நிலை",
+        "వాపసు స్థితి"
+      ],
+      [
+        "return policy",
+        "திருப்பித் தரும் விதிமுறை",
+        "రిటర్న్ విధానం"
+      ]
+    ],
+    "steps": [
+      {
+        "agent": "Planner",
+        "action": "Select practice items",
+        "reason": "Included 1 previously missed item(s) first.",
+        "item_ids": [
+          "5143a4069094b31e",
+          "e3956a945dbf3ffa",
+          "58522d379604ee14",
+          "c90d91c185b4672a",
+          "09c0c75c3f34b2f8",
+          "834fe4a678c15e8c",
+          "9afb81839cdaeb54",
+          "c072e3da8219b01c"
+        ]
+      },
+      {
+        "agent": "Assessment",
+        "action": "Check answers",
+        "reason": "7 of 8 answers matched the lesson.",
+        "missed": [
+          "5143a4069094b31e"
+        ]
+      },
+      {
+        "agent": "Learning",
+        "action": "Update review list",
+        "reason": "Added incorrect answers and cleared correctly retried items.",
+        "active_mistakes": [
+          "5143a4069094b31e"
+        ]
+      }
+    ],
+    "output": {
+      "score": 7,
+      "total": 8,
+      "active": [
+        "5143a4069094b31e"
+      ]
+    }
+  },
+  {
+    "id": "104fbe0f-1280-4d15-9bd6-988e20c144ec",
+    "time": "2026-12-16T18:18:25.906498+00:00",
+    "lesson": "Commuting",
+    "direction": "English → Tamil",
+    "input": {
+      "previous_mistakes": [],
+      "answers": [
+        "ரயில் மாறுதல்",
+        "ரயில் மாறுதல்",
+        "அடுத்த நிறுத்தத்தில் இறங்குதல்",
+        "வாடகைக் காரை முன்பதிவு செய்தல்",
+        "குறுக்கு வழியில் செல்லுதல்",
+        "போக்குவரத்து நீண்ட வரிசையில் நிற்கிறது",
+        "ஒருவழிச் சீட்டு",
+        "திரும்பும் பயணம்"
+      ],
+      "target_column": 1
+    },
+    "planned_items": [
+      [
+        "miss the bus",
+        "பேருந்தைத் தவறவிடுதல்",
+        "బస్సు మిస్ అవడం"
+      ],
+      [
+        "change trains",
+        "ரயில் மாறுதல்",
+        "రైలు మారడం"
+      ],
+      [
+        "get off at the next stop",
+        "அடுத்த நிறுத்தத்தில் இறங்குதல்",
+        "తర్వాతి స్టాప్‌లో దిగడం"
+      ],
+      [
+        "book a cab",
+        "வாடகைக் காரை முன்பதிவு செய்தல்",
+        "క్యాబ్ బుక్ చేయడం"
+      ],
+      [
+        "take a shortcut",
+        "குறுக்கு வழியில் செல்லுதல்",
+        "అడ్డదారిలో వెళ్లడం"
+      ],
+      [
+        "traffic is backed up",
+        "போக்குவரத்து நீண்ட வரிசையில் நிற்கிறது",
+        "ట్రాఫిక్ చాలా నెమ్మదిగా కదులుతోంది"
+      ],
+      [
+        "one way ticket",
+        "ஒருவழிச் சீட்டு",
+        "వన్ వే టికెట్"
+      ],
+      [
+        "return journey",
+        "திரும்பும் பயணம்",
+        "తిరుగు ప్రయాణం"
+      ]
+    ],
+    "steps": [
+      {
+        "agent": "Planner",
+        "action": "Select practice items",
+        "reason": "Selected available items in lesson order.",
+        "item_ids": [
+          "589351b21438dc0b",
+          "8ebb5dd3a40f014a",
+          "dbd164d946167935",
+          "5ab70a305241b000",
+          "a95245bdf1590dc3",
+          "ece15ba54dfcc69a",
+          "8ebb684a2a096979",
+          "65e7d7d929cb27a2"
+        ]
+      },
+      {
+        "agent": "Assessment",
+        "action": "Check answers",
+        "reason": "7 of 8 answers matched the lesson.",
+        "missed": [
+          "589351b21438dc0b"
+        ]
+      },
+      {
+        "agent": "Learning",
+        "action": "Update review list",
+        "reason": "Added incorrect answers and cleared correctly retried items.",
+        "active_mistakes": [
+          "589351b21438dc0b"
+        ]
+      }
+    ],
+    "output": {
+      "score": 7,
+      "total": 8,
+      "active": [
+        "589351b21438dc0b"
+      ]
+    }
+  },
+  {
+    "id": "58a86d13-4253-4685-b079-7d3c38a4a0bf",
+    "time": "2026-12-16T18:18:25.906498+00:00",
+    "lesson": "At work",
+    "direction": "English → Tamil",
+    "input": {
+      "previous_mistakes": [
+        "db76d8cef9ed7ba5"
+      ],
+      "answers": [
+        "மின்னஞ்சல் குறித்து மீண்டும் விசாரித்தல்",
+        "மின்னஞ்சல் குறித்து மீண்டும் விசாரித்தல்",
+        "புதிய நிலவரத்தைப் பகிர்தல்",
+        "காலக்கெடுவுக்குள் முடித்தல்",
+        "பொறுப்பேற்றல்",
+        "தேவையைத் தெளிவுபடுத்துதல்",
+        "கூட்டத்தின் நேரத்தை மாற்றுதல்",
+        "வரைவைப் பரிசீலித்தல்"
+      ],
+      "target_column": 1
+    },
+    "planned_items": [
+      [
+        "hand over the task",
+        "பணியை ஒப்படைத்தல்",
+        "పనిని అప్పగించడం"
+      ],
+      [
+        "follow up on an email",
+        "மின்னஞ்சல் குறித்து மீண்டும் விசாரித்தல்",
+        "ఈమెయిల్ గురించి మళ్లీ అడగడం"
+      ],
+      [
+        "share an update",
+        "புதிய நிலவரத்தைப் பகிர்தல்",
+        "తాజా సమాచారం పంచుకోవడం"
+      ],
+      [
+        "meet a deadline",
+        "காலக்கெடுவுக்குள் முடித்தல்",
+        "గడువులోగా పూర్తి చేయడం"
+      ],
+      [
+        "take responsibility",
+        "பொறுப்பேற்றல்",
+        "బాధ్యత తీసుకోవడం"
+      ],
+      [
+        "clarify a requirement",
+        "தேவையைத் தெளிவுபடுத்துதல்",
+        "అవసరాన్ని స్పష్టం చేయడం"
+      ],
+      [
+        "reschedule a meeting",
+        "கூட்டத்தின் நேரத்தை மாற்றுதல்",
+        "సమావేశ సమయాన్ని మార్చడం"
+      ],
+      [
+        "review a draft",
+        "வரைவைப் பரிசீலித்தல்",
+        "ముసాయిదాను సమీక్షించడం"
+      ]
+    ],
+    "steps": [
+      {
+        "agent": "Planner",
+        "action": "Select practice items",
+        "reason": "Included 1 previously missed item(s) first.",
+        "item_ids": [
+          "db76d8cef9ed7ba5",
+          "e96be27e92612d59",
+          "f9628e643e520ae9",
+          "fb06f13650aeea32",
+          "1e8c805fc4bf914a",
+          "38396d4ef5756b9c",
+          "166a4bcc2473d84b",
+          "7f853e8769a7ab76"
+        ]
+      },
+      {
+        "agent": "Assessment",
+        "action": "Check answers",
+        "reason": "7 of 8 answers matched the lesson.",
+        "missed": [
+          "db76d8cef9ed7ba5"
+        ]
+      },
+      {
+        "agent": "Learning",
+        "action": "Update review list",
+        "reason": "Added incorrect answers and cleared correctly retried items.",
+        "active_mistakes": [
+          "db76d8cef9ed7ba5"
+        ]
+      }
+    ],
+    "output": {
+      "score": 7,
+      "total": 8,
+      "active": [
+        "db76d8cef9ed7ba5"
+      ]
+    }
+  },
+  {
+    "id": "6f1f4b17-85f1-49ad-8113-b3d528137627",
+    "time": "2026-12-16T18:18:25.906498+00:00",
+    "lesson": "Phone and internet",
+    "direction": "English → Tamil",
+    "input": {
+      "previous_mistakes": [],
+      "answers": [
+        "ஒருவரைக் காத்திருக்க வைத்தல்",
+        "ஒருவரைக் காத்திருக்க வைத்தல்",
+        "இணைப்பு துண்டாதல்",
+        "குரல் செய்தி அனுப்புதல்",
+        "இணைப்பைப் பகிர்தல்",
+        "தொலைபேசியை சார்ஜ் செய்தல்",
+        "கடவுச்சொல்லை மீட்டமைத்தல்",
+        "வைஃபையுடன் இணைத்தல்"
+      ],
+      "target_column": 1
+    },
+    "planned_items": [
+      [
+        "call back later",
+        "பிறகு மீண்டும் அழைத்தல்",
+        "తర్వాత మళ్లీ ఫోన్ చేయడం"
+      ],
+      [
+        "put someone on hold",
+        "ஒருவரைக் காத்திருக்க வைத்தல்",
+        "ఎవరినైనా హోల్డ్‌లో ఉంచడం"
+      ],
+      [
+        "lose the connection",
+        "இணைப்பு துண்டாதல்",
+        "కనెక్షన్ పోవడం"
+      ],
+      [
+        "send a voice message",
+        "குரல் செய்தி அனுப்புதல்",
+        "వాయిస్ మెసేజ్ పంపడం"
+      ],
+      [
+        "share the link",
+        "இணைப்பைப் பகிர்தல்",
+        "లింక్ పంచుకోవడం"
+      ],
+      [
+        "charge the phone",
+        "தொலைபேசியை சார்ஜ் செய்தல்",
+        "ఫోన్ ఛార్జ్ చేయడం"
+      ],
+      [
+        "reset the password",
+        "கடவுச்சொல்லை மீட்டமைத்தல்",
+        "పాస్‌వర్డ్‌ను రీసెట్ చేయడం"
+      ],
+      [
+        "connect to Wi-Fi",
+        "வைஃபையுடன் இணைத்தல்",
+        "వైఫైకి కనెక్ట్ అవడం"
+      ]
+    ],
+    "steps": [
+      {
+        "agent": "Planner",
+        "action": "Select practice items",
+        "reason": "Selected available items in lesson order.",
+        "item_ids": [
+          "ae12df5a0774205c",
+          "795f59b205322b97",
+          "96bbe71c980ffd86",
+          "032d986a593ab8c0",
+          "8f8c8a626fd1f15a",
+          "8af6628671568001",
+          "843010f5d07b0ec7",
+          "9df81368794babf3"
+        ]
+      },
+      {
+        "agent": "Assessment",
+        "action": "Check answers",
+        "reason": "7 of 8 answers matched the lesson.",
+        "missed": [
+          "ae12df5a0774205c"
+        ]
+      },
+      {
+        "agent": "Learning",
+        "action": "Update review list",
+        "reason": "Added incorrect answers and cleared correctly retried items.",
+        "active_mistakes": [
+          "ae12df5a0774205c"
+        ]
+      }
+    ],
+    "output": {
+      "score": 7,
+      "total": 8,
+      "active": [
+        "ae12df5a0774205c"
+      ]
+    }
+  },
+  {
+    "id": "23ef573b-dc96-4bd0-b3ff-4ef7edfb34b3",
+    "time": "2026-12-16T18:18:25.906498+00:00",
+    "lesson": "At home",
+    "direction": "English → Tamil",
+    "input": {
+      "previous_mistakes": [
+        "2642b3c6fbc4bffc"
+      ],
+      "answers": [
+        "பொருட்களை மீண்டும் உரிய இடத்தில் வைத்தல்",
+        "பொருட்களை மீண்டும் உரிய இடத்தில் வைத்தல்",
+        "பால் தீர்ந்துவிடுதல்",
+        "கதவைப் பூட்டாமல் விடுதல்",
+        "விளக்குகளை அணைத்தல்",
+        "துணிகளை உலரப் போடுதல்",
+        "மேசையிலுள்ள பொருட்களை அகற்றுதல்",
+        "கசியும் குழாயைச் சரிசெய்தல்"
+      ],
+      "target_column": 1
+    },
+    "planned_items": [
+      [
+        "keep an eye on the children",
+        "குழந்தைகளைக் கவனித்துக்கொள்ளுதல்",
+        "పిల్లలను గమనిస్తూ ఉండడం"
+      ],
+      [
+        "put things back",
+        "பொருட்களை மீண்டும் உரிய இடத்தில் வைத்தல்",
+        "వస్తువులను తిరిగి వాటి చోట పెట్టడం"
+      ],
+      [
+        "run out of milk",
+        "பால் தீர்ந்துவிடுதல்",
+        "పాలు అయిపోవడం"
+      ],
+      [
+        "leave the door unlocked",
+        "கதவைப் பூட்டாமல் விடுதல்",
+        "తలుపుకు తాళం వేయకుండా వదిలేయడం"
+      ],
+      [
+        "turn off the lights",
+        "விளக்குகளை அணைத்தல்",
+        "లైట్లు ఆపడం"
+      ],
+      [
+        "hang out the clothes",
+        "துணிகளை உலரப் போடுதல்",
+        "బట్టలు ఆరేయడం"
+      ],
+      [
+        "clear the table",
+        "மேசையிலுள்ள பொருட்களை அகற்றுதல்",
+        "టేబుల్ మీద ఉన్నవి తీసేయడం"
+      ],
+      [
+        "fix the leaking tap",
+        "கசியும் குழாயைச் சரிசெய்தல்",
+        "కారుతున్న కుళాయిని బాగుచేయడం"
+      ]
+    ],
+    "steps": [
+      {
+        "agent": "Planner",
+        "action": "Select practice items",
+        "reason": "Included 1 previously missed item(s) first.",
+        "item_ids": [
+          "2642b3c6fbc4bffc",
+          "752a34f84526d774",
+          "a240c05f0451399c",
+          "4bc188e5fc339e79",
+          "6d6084b68cf77688",
+          "bbd93e6634d329f3",
+          "190bfb456c3eff9a",
+          "9d9f02ad757425b7"
+        ]
+      },
+      {
+        "agent": "Assessment",
+        "action": "Check answers",
+        "reason": "7 of 8 answers matched the lesson.",
+        "missed": [
+          "2642b3c6fbc4bffc"
+        ]
+      },
+      {
+        "agent": "Learning",
+        "action": "Update review list",
+        "reason": "Added incorrect answers and cleared correctly retried items.",
+        "active_mistakes": [
+          "2642b3c6fbc4bffc"
+        ]
+      }
+    ],
+    "output": {
+      "score": 7,
+      "total": 8,
+      "active": [
+        "2642b3c6fbc4bffc"
+      ]
+    }
+  },
+  {
+    "id": "77f5301e-ac64-46c9-8596-04e2c1593e90",
+    "time": "2026-12-16T18:18:25.906498+00:00",
+    "lesson": "At the doctor",
+    "direction": "English → Tamil",
+    "input": {
+      "previous_mistakes": [],
+      "answers": [
+        "தொண்டை வலி இருத்தல்",
+        "தொண்டை வலி இருத்தல்",
+        "சந்திப்பு நேரத்தை முன்பதிவு செய்தல்",
+        "அறிகுறிகளை விவரித்தல்",
+        "மருந்து எடுத்துக்கொள்ளுதல்",
+        "உடல்நிலை மேம்படுதல்",
+        "மருத்துவப் பரிசோதனை செய்துகொள்ளுதல்",
+        "மருத்துவரின் ஆலோசனையைப் பின்பற்றுதல்"
+      ],
+      "target_column": 1
+    },
+    "planned_items": [
+      [
+        "feel dizzy",
+        "தலைசுற்றுதல்",
+        "తల తిరగడం"
+      ],
+      [
+        "have a sore throat",
+        "தொண்டை வலி இருத்தல்",
+        "గొంతు నొప్పి ఉండడం"
+      ],
+      [
+        "book an appointment",
+        "சந்திப்பு நேரத்தை முன்பதிவு செய்தல்",
+        "అపాయింట్‌మెంట్ తీసుకోవడం"
+      ],
+      [
+        "describe the symptoms",
+        "அறிகுறிகளை விவரித்தல்",
+        "లక్షణాలను వివరించడం"
+      ],
+      [
+        "take medicine",
+        "மருந்து எடுத்துக்கொள்ளுதல்",
+        "మందు తీసుకోవడం"
+      ],
+      [
+        "feel better",
+        "உடல்நிலை மேம்படுதல்",
+        "కోలుకోవడం"
+      ],
+      [
+        "get a checkup",
+        "மருத்துவப் பரிசோதனை செய்துகொள்ளுதல்",
+        "వైద్య పరీక్ష చేయించుకోవడం"
+      ],
+      [
+        "follow the doctor's advice",
+        "மருத்துவரின் ஆலோசனையைப் பின்பற்றுதல்",
+        "డాక్టర్ సలహా పాటించడం"
+      ]
+    ],
+    "steps": [
+      {
+        "agent": "Planner",
+        "action": "Select practice items",
+        "reason": "Selected available items in lesson order.",
+        "item_ids": [
+          "f6933ef57abf1a22",
+          "4e2410f00f6e753b",
+          "ada71ac95ae576f1",
+          "e920a1057894e278",
+          "7d96ae58e7c64785",
+          "c3084997e4a54fc3",
+          "5d0b961918b018a8",
+          "e277211d778cb953"
+        ]
+      },
+      {
+        "agent": "Assessment",
+        "action": "Check answers",
+        "reason": "7 of 8 answers matched the lesson.",
+        "missed": [
+          "f6933ef57abf1a22"
+        ]
+      },
+      {
+        "agent": "Learning",
+        "action": "Update review list",
+        "reason": "Added incorrect answers and cleared correctly retried items.",
+        "active_mistakes": [
+          "f6933ef57abf1a22"
+        ]
+      }
+    ],
+    "output": {
+      "score": 7,
+      "total": 8,
+      "active": [
+        "f6933ef57abf1a22"
+      ]
+    }
+  },
+  {
+    "id": "d1612b43-c591-485f-9b19-b1c69075ca53",
+    "time": "2026-12-16T18:18:25.907499+00:00",
+    "lesson": "Ordering food",
+    "direction": "English → Tamil",
+    "input": {
+      "previous_mistakes": [
+        "bc3c7e6d01a73bbf"
+      ],
+      "answers": [
+        "பார்சல் உணவு கேட்பது",
+        "பார்சல் உணவு கேட்பது",
+        "காரம் குறைவாக",
+        "தனியாகப் பரிமாறுவது",
+        "வெங்காயம் இல்லாமல்",
+        "மீண்டும் தண்ணீர் நிரப்புதல்",
+        "பில் தொகையைப் பகிர்ந்துகொள்ளுதல்",
+        "புதிதாகச் சமைத்த"
+      ],
+      "target_column": 1
+    },
+    "planned_items": [
+      [
+        "food allergy",
+        "உணவு ஒவ்வாமை",
+        "ఆహార అలెర్జీ"
+      ],
+      [
+        "order takeaway",
+        "பார்சல் உணவு கேட்பது",
+        "పార్సెల్ ఆర్డర్ చేయడం"
+      ],
+      [
+        "less spicy",
+        "காரம் குறைவாக",
+        "కారం తక్కువగా"
+      ],
+      [
+        "on the side",
+        "தனியாகப் பரிமாறுவது",
+        "పక్కన విడిగా ఇవ్వడం"
+      ],
+      [
+        "without onions",
+        "வெங்காயம் இல்லாமல்",
+        "ఉల్లిపాయలు లేకుండా"
+      ],
+      [
+        "refill the water",
+        "மீண்டும் தண்ணீர் நிரப்புதல்",
+        "మళ్లీ నీళ్లు నింపడం"
+      ],
+      [
+        "split the bill",
+        "பில் தொகையைப் பகிர்ந்துகொள்ளுதல்",
+        "బిల్లు పంచుకోవడం"
+      ],
+      [
+        "freshly prepared",
+        "புதிதாகச் சமைத்த",
+        "తాజాగా వండిన"
+      ]
+    ],
+    "steps": [
+      {
+        "agent": "Planner",
+        "action": "Select practice items",
+        "reason": "Included 1 previously missed item(s) first.",
+        "item_ids": [
+          "bc3c7e6d01a73bbf",
+          "0d70daa59800bb00",
+          "7a9ba977bbdeb21f",
+          "0572089f8cca9831",
+          "fb1a0125c9cba6b1",
+          "89e4297a119b1482",
+          "f2e2bbe2483d3e9a",
+          "98d151c6ef1c6ee9"
+        ]
+      },
+      {
+        "agent": "Assessment",
+        "action": "Check answers",
+        "reason": "7 of 8 answers matched the lesson.",
+        "missed": [
+          "bc3c7e6d01a73bbf"
+        ]
+      },
+      {
+        "agent": "Learning",
+        "action": "Update review list",
+        "reason": "Added incorrect answers and cleared correctly retried items.",
+        "active_mistakes": [
+          "bc3c7e6d01a73bbf"
+        ]
+      }
+    ],
+    "output": {
+      "score": 7,
+      "total": 8,
+      "active": [
+        "bc3c7e6d01a73bbf"
+      ]
+    }
+  },
+  {
+    "id": "68df15e1-c156-42d7-8f88-7f5658377a5a",
+    "time": "2026-12-16T18:18:25.907499+00:00",
+    "lesson": "Bills and payments",
+    "direction": "English → Tamil",
+    "input": {
+      "previous_mistakes": [],
+      "answers": [
+        "பிடித்தம் செய்யப்பட்ட தொகை",
+        "பிடித்தம் செய்யப்பட்ட தொகை",
+        "கட்டணக் குறிப்பு எண்",
+        "கடைசி கட்டண நாள்",
+        "செலுத்த வேண்டிய மீதித் தொகை",
+        "தவணைகளில் செலுத்துதல்",
+        "கட்டண உறுதிப்படுத்தல்",
+        "கூடுதல் கட்டணம்"
+      ],
+      "target_column": 1
+    },
+    "planned_items": [
+      [
+        "payment failed",
+        "பணம் செலுத்துவது தோல்வியடைந்தது",
+        "చెల్లింపు విఫలమైంది"
+      ],
+      [
+        "amount deducted",
+        "பிடித்தம் செய்யப்பட்ட தொகை",
+        "ఖాతా నుంచి తీసిన మొత్తం"
+      ],
+      [
+        "payment reference",
+        "கட்டணக் குறிப்பு எண்",
+        "చెల్లింపు రిఫరెన్స్"
+      ],
+      [
+        "due date",
+        "கடைசி கட்டண நாள்",
+        "చెల్లింపు గడువు"
+      ],
+      [
+        "outstanding balance",
+        "செலுத்த வேண்டிய மீதித் தொகை",
+        "చెల్లించాల్సిన మిగులు మొత్తం"
+      ],
+      [
+        "pay in installments",
+        "தவணைகளில் செலுத்துதல்",
+        "వాయిదాల్లో చెల్లించడం"
+      ],
+      [
+        "payment confirmation",
+        "கட்டண உறுதிப்படுத்தல்",
+        "చెల్లింపు నిర్ధారణ"
+      ],
+      [
+        "extra charge",
+        "கூடுதல் கட்டணம்",
+        "అదనపు ఛార్జీ"
+      ]
+    ],
+    "steps": [
+      {
+        "agent": "Planner",
+        "action": "Select practice items",
+        "reason": "Selected available items in lesson order.",
+        "item_ids": [
+          "7b322837cc54d6dd",
+          "1aa23fd81366b309",
+          "4b53482e05388d51",
+          "a11d22f7b1ccfac5",
+          "b7fcfdf39076bf72",
+          "92047cc592ec842b",
+          "c967bcbf2bae6615",
+          "caea052316ef6bf9"
+        ]
+      },
+      {
+        "agent": "Assessment",
+        "action": "Check answers",
+        "reason": "7 of 8 answers matched the lesson.",
+        "missed": [
+          "7b322837cc54d6dd"
+        ]
+      },
+      {
+        "agent": "Learning",
+        "action": "Update review list",
+        "reason": "Added incorrect answers and cleared correctly retried items.",
+        "active_mistakes": [
+          "7b322837cc54d6dd"
+        ]
+      }
+    ],
+    "output": {
+      "score": 7,
+      "total": 8,
+      "active": [
+        "7b322837cc54d6dd"
+      ]
+    }
+  },
+  {
+    "id": "26c901da-505c-47bc-b3da-6a3623681f87",
+    "time": "2026-12-16T18:18:25.907499+00:00",
+    "lesson": "Asking for clarification",
+    "direction": "English → Tamil",
+    "input": {
+      "previous_mistakes": [
+        "673f7ee18b746280"
+      ],
+      "answers": [
+        "மீண்டும் சொல்லுதல்",
+        "மீண்டும் சொல்லுதல்",
+        "இன்னும் மெதுவாகப் பேசுதல்",
+        "நீங்கள் என்ன சொல்கிறீர்கள்",
+        "புரிதல்",
+        "ஓர் எடுத்துக்காட்டு கொடுத்தல்",
+        "விரிவாக விளக்குதல்",
+        "முழுமையாக உறுதியாக இல்லை"
+      ],
+      "target_column": 1
+    },
+    "planned_items": [
+      [
+        "check my understanding",
+        "நான் புரிந்துகொண்டதைச் சரிபார்த்தல்",
+        "నేను అర్థం చేసుకున్నది సరిచూసుకోవడం"
+      ],
+      [
+        "say it again",
+        "மீண்டும் சொல்லுதல்",
+        "మళ్లీ చెప్పడం"
+      ],
+      [
+        "speak more slowly",
+        "இன்னும் மெதுவாகப் பேசுதல்",
+        "ఇంకా నెమ్మదిగా మాట్లాడడం"
+      ],
+      [
+        "what do you mean",
+        "நீங்கள் என்ன சொல்கிறீர்கள்",
+        "మీ ఉద్దేశం ఏమిటి"
+      ],
+      [
+        "make sense",
+        "புரிதல்",
+        "అర్థం కావడం"
+      ],
+      [
+        "give an example",
+        "ஓர் எடுத்துக்காட்டு கொடுத்தல்",
+        "ఒక ఉదాహరణ ఇవ్వడం"
+      ],
+      [
+        "explain in detail",
+        "விரிவாக விளக்குதல்",
+        "వివరంగా వివరించడం"
+      ],
+      [
+        "not quite sure",
+        "முழுமையாக உறுதியாக இல்லை",
+        "పూర్తిగా తెలియదు"
+      ]
+    ],
+    "steps": [
+      {
+        "agent": "Planner",
+        "action": "Select practice items",
+        "reason": "Included 1 previously missed item(s) first.",
+        "item_ids": [
+          "673f7ee18b746280",
+          "5e2f8c9d80ef5a06",
+          "e5d56901b8d675c9",
+          "412a6ee7f2aff036",
+          "5cd119a4aa06035e",
+          "c613e9794b8411ab",
+          "44184dbd70d39b99",
+          "799aa9cad1cee6b3"
+        ]
+      },
+      {
+        "agent": "Assessment",
+        "action": "Check answers",
+        "reason": "7 of 8 answers matched the lesson.",
+        "missed": [
+          "673f7ee18b746280"
+        ]
+      },
+      {
+        "agent": "Learning",
+        "action": "Update review list",
+        "reason": "Added incorrect answers and cleared correctly retried items.",
+        "active_mistakes": [
+          "673f7ee18b746280"
+        ]
+      }
+    ],
+    "output": {
+      "score": 7,
+      "total": 8,
+      "active": [
+        "673f7ee18b746280"
+      ]
+    }
+  }
+]

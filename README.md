@@ -15,7 +15,41 @@ Meko failures are displayed and saving can be retried within the session.
 Nicknames are identifiers, not authentication. Use a private datapack for
 learner records.
 
-The public review site provides adaptive practice using browser-local storage.
+### Meko tracing, replay and resume
+
+Each submitted local practice round creates a Meko conversation. Retrieval,
+planning, assessment, learning and saving are recorded with inputs, outputs,
+reasons, tool names and elapsed time. Each completed step saves a checkpoint
+as a Meko artifact. The local `.tutor-data/workflows` folder keeps the
+checkpoint references and pending work.
+
+Open **Audit → Meko workflow checkpoints** to select a workflow. Choose
+**Resume workflow** for an unfinished round or **Replay decisions** to
+recompute and compare saved decisions without changing Meko. Keep the local
+workflow folder and the same private datapack available for resuming.
+If Meko was unavailable before the first checkpoint, retry reconnects and
+starts the saved local work.
+
+The [public demo](https://daily-language-tutor-raji.diceddecor16.chatgpt.site/)
+has **Audit → Load checkpoint and resume** for a synthetic checkpoint fetched
+from Meko. This browser demonstration simulates the remaining steps without
+writing learner data. Local workflow resume writes the remaining steps to Meko.
+The agents use rules, so there are no model token costs to report.
+
+### Verified Meko evidence
+
+The [audit report](evidence/audit-report.md) and
+[trace JSON](evidence/verified-traces.json) contain 12 synthetic workflows
+verified against Meko. Each has five recorded agent turns and a verified
+checkpoint replay. The evidence comes from the dedicated demo datapack.
+
+To generate or resume a synthetic batch, configure your own dedicated demo
+datapack in `.env.public-demo` as `MEKO_DEMO_DATAPACK_ID`, and run
+`python generate_meko_trace_batch.py` in the virtual environment. The script
+uses the API key from `.env` and may consume Meko quota. Batch state is kept
+under `.tutor-data`. Never commit environment files or private learner data.
+
+Public practice defaults to browser storage. Select **Turn on Meko memory** before starting to save new rounds online. Reopen the same browser profile and select the same language direction, topic and mode. Use **Restore from Meko** and **Progress & replay** to compare up to 20 recent scores and inspect each decision. Disconnecting clears the local Meko key and cache, leaving the remote records inaccessible from the browser. Avoid shared devices.
 Its progress is separate from the local app's Meko history.
 
 Run the agent tests with

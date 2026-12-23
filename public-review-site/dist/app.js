@@ -160,7 +160,9 @@ function renderPractice(order) {
   const [from,to] = mode(), rows = selected()[kind];
   const pool = [...new Set(topics.flatMap(t => t[kind].map(r => r[to])))];
   const scope = 'daily-tutor-learning:' + JSON.stringify([direction.value,selected().name,kind]);
-  const active = learningAgent.load(scope);
+  const p = profile(), last = historyFor(p).at(-1);
+  memoryControls(p);
+  const active = p.key ? (last ? afterRound(last).map(i=>itemKey(rows[i])) : []) : learningAgent.load(scope);
   if (active.length) content.append(el('p','Your planner prioritises previous mistakes in this practice.','notice'));
   questions = plannerAgent.plan(order || shuffled(rows), active).map(row => ({
     row, options: shuffled([row[to], ...shuffled(pool.filter(v => v !== row[to])).slice(0,3)])
@@ -182,27 +184,31 @@ function renderPractice(order) {
     event.preventDefault();
     const data = new FormData(form);
     const missed = assessmentAgent.assess(questions, data, to);
-    const saved = learningAgent.update(scope, questions, missed);
+    if(submit.disabled)return;
+    const record={id:randomId(),at:Date.now(),order:questions.map(q=>rows.indexOf(q.row)),
+      missed:missed.map(row=>rows.indexOf(row)),before:rows.flatMap((row,i)=>active.includes(itemKey(row))?[i]:[])};
+    const saved = p.key || learningAgent.update(scope, questions, missed);
     const score = questions.length - missed.length;
     result.replaceChildren(el('p', 'Score · ' + score + '/' + questions.length, 'notice'));
-    const review = learningAgent.load(scope);
+    const review = afterRound(record).map(i=>itemKey(rows[i]));
     const baseline = shuffled(rows);
     const retried = questions.filter(q => active.includes(itemKey(q.row)));
     const cleared = retried.filter(q => !missed.includes(q.row)).length;
     const flow = el('div',undefined,'agent-flow');
     for (const [name, detail] of [
       ['1 · Assessment', missed.length + ' missed this round'],
-      ['2 · Learning', saved ? (retried.length ? cleared + ' of ' + retried.length + ' retries correct' : 'Review list saved') : 'Could not save in this browser'],
+      ['2 · Learning', saved ? (retried.length ? cleared + ' of ' + retried.length + ' retries correct' : 'Review list updated') : 'Could not save in this browser'],
       ['3 · Planner', review.length + ' to review next']
     ]) {
       const step = el('div'); step.append(el('strong',name),el('div',detail)); flow.append(step);
     }
     result.append(flow);
+    saveRound(p,record,result);
     showPlan(result, baseline, review, from);
     submit.disabled = true;
     for (const radio of form.querySelectorAll('input')) radio.disabled = true;
     if (missed.length) result.append(renderCards(missed));
-    try { localStorage.setItem('daily-tutor-last-score', JSON.stringify({direction:direction.value,topic:selected().name,score,total:questions.length})); } catch {}
+    result.append(button('Replay this round',()=>{view='history';render();content.scrollIntoView();}));
     result.append(button('Try another practice', () => { content.replaceChildren(); renderPractice(baseline); content.scrollIntoView(); }));
     result.scrollIntoView({block:'nearest'});
   });
@@ -210,7 +216,7 @@ function renderPractice(order) {
 }
 function renderMeko() {
   content.append(el('h2','Meko integration'));
-  content.append(el('p','The public audit reads synthetic decision artifacts from Meko. Personal practice progress stays in your browser. The local tutor can save and recall progress in your private Meko datapack.','notice'));
+  content.append(el('p','Audit shows synthetic examples. Turn on Meko memory in Practice to save new rounds and restore them in this browser. Progress & replay shows your own rounds.','notice'));
   content.append(el('h3','How three agents share a review list'),el('p','Assessment identifies missed translations. Learning saves those items and removes correct retries. The planner reads that list before choosing your next questions.'));
   content.append(button('Try it in Practice', () => { view = 'practice'; render(); }));
   const status = el('p','');
@@ -240,6 +246,35 @@ function renderMeko() {
 }
 function renderAudit() {
   content.append(el('h2','Decision audit'));
+  const replayPanel = el('section', undefined, 'handoff');
+  replayPanel.append(el('h3','Replay and resume · synthetic Meko checkpoint'),
+    el('p','Load a saved Meko checkpoint and resume its remaining decisions in this browser. This demo does not write to Meko.'));
+  const replayResult = el('div');
+  replayPanel.append(button('Load checkpoint and resume', async () => {
+    replayResult.replaceChildren(el('p','Loading checkpoint from Meko…','muted'));
+    try {
+      const job = await fetchMeko('/api/replay');
+      if (job.next !== 'learning' || !job.planned || !job.assessment) throw Error();
+      const missed = job.planned.map((r,i) => job.answers[i] !== r[job.target]);
+      const score = missed.filter(m => !m).length;
+      const active = new Set(job.history);
+      for (let i=0; i<job.planned.length; i++) {
+        const row = job.planned[i].slice(0,3);
+        const encoded = '[' + row.map(v => JSON.stringify(v)).join(', ') + ']';
+        const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(encoded));
+        const key = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('').slice(0,16);
+        if (missed[i]) active.add(key); else active.delete(key);
+      }
+      replayResult.replaceChildren(el('p','Checkpoint restored · next step: ' + job.next,'notice'),
+        el('p','Assessment replay · ' + score + '/' + job.planned.length +
+          (score === job.assessment.score ? ' · matches saved result' : ' · differs from saved result')),
+        el('p','Learning resumed · ' + active.size + ' items to review'),
+        el('p','Save step simulated. No learner data was changed.','muted'));
+    } catch {
+      replayResult.replaceChildren(el('p','Checkpoint could not be loaded. Please retry.','notice'));
+    }
+  }), replayResult);
+  content.append(replayPanel);
   content.append(el('p','Inspect 12 synthetic decisions produced by the tutor agents. Examples are retrieved live from the public Meko artifact.','muted'));
   const panel = el('div'); content.append(panel);
   async function load() {
@@ -283,7 +318,7 @@ function render() {
   byId('auditTab').setAttribute('aria-pressed', String(view === 'audit'));
   content.replaceChildren();
   if (!topics.length) return;
-  if (view === 'learn') renderLearn(); else if (view === 'practice') renderPractice(); else if (view === 'meko') renderMeko(); else renderAudit();
+  if (view === 'history') renderProgress(); else if (view === 'learn') renderLearn(); else if (view === 'practice') renderPractice(); else if (view === 'meko') renderMeko(); else renderAudit();
 }
 byId('learnTab').addEventListener('click', () => { view = 'learn'; render(); });
 byId('practiceTab').addEventListener('click', () => { view = 'practice'; render(); });

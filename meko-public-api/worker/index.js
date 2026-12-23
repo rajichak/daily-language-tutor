@@ -42,16 +42,17 @@ async function rpc(env, message, session, version) {
   return {result:body.result, session:sid};
 }
 
-async function artifact(env, hash) {
+async function artifact(env, hash, replay = false) {
+  const conversation = replay ? env.MEKO_DEMO_REPLAY_CONVERSATION_ID : env.MEKO_DEMO_CONVERSATION_ID;
   if (!env.MEKO_API_KEY || !env.MEKO_DEMO_DATAPACK_ID ||
-      !env.MEKO_DEMO_CONVERSATION_ID || !/^[a-f0-9]{64}$/.test(hash || '')) throw Error('Configuration missing');
+      !conversation || !/^[a-f0-9]{64}$/.test(hash || '')) throw Error('Configuration missing');
   const init = await rpc(env, {jsonrpc:'2.0', id:1, method:'initialize',
     params:{protocolVersion:'2025-03-26', capabilities:{}, clientInfo:{name:'tutor-demo',version:'1.0'}}});
   const version = init.result.protocolVersion;
   await rpc(env, {jsonrpc:'2.0', method:'notifications/initialized'}, init.session, version);
   const call = await rpc(env, {jsonrpc:'2.0', id:2, method:'tools/call', params:{
-    name:'artifact_get', arguments:{agent_id:'language-tutor-public-demo',
-      datapack_id:env.MEKO_DEMO_DATAPACK_ID, conversation_id:env.MEKO_DEMO_CONVERSATION_ID,
+    name:'artifact_get', arguments:{agent_id:replay ? 'language-tutor' : 'language-tutor-public-demo',
+      datapack_id:env.MEKO_DEMO_DATAPACK_ID, conversation_id:conversation,
       content_hash:hash}
   }}, init.session, version);
   if (call.result?.isError) throw Error('Meko tool error');
@@ -65,13 +66,81 @@ async function artifact(env, hash) {
   return new TextDecoder().decode(bytes);
 }
 
+
+// Only fixed-choice, numeric lesson events can cross this boundary.
+const limits = new Map();
+function allowed(key, max) {
+  const minute = Math.floor(Date.now()/60000);
+  if (limits.get('minute') !== minute) { limits.clear(); limits.set('minute',minute); }
+  const n = (limits.get(key)||0)+1;
+  limits.set(key,n);
+  return n <= max;
+}
+function validRound(r) {
+  const valid = a => Array.isArray(a) && a.length <= 12 && new Set(a).size === a.length &&
+    a.every(n => Number.isInteger(n) && n>=0 && n<12);
+  return r && /^[a-f0-9]{32}$/.test(String(r.id)) && typeof r.id==='string' &&
+    Number.isSafeInteger(r.at) && r.at>0 && r.at<=Date.now()+300000 &&
+    valid(r.order) && r.order.length>=1 && r.order.length<=10 && valid(r.before) &&
+    valid(r.missed) && r.missed.every(n=>r.order.includes(n));
+}
+async function rounds(request,env,headers) {
+  const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers});
+  if(request.headers.get('Origin')!==ORIGIN) return reply({},403);
+  headers={...headers,'Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST, OPTIONS'};
+  if(request.method==='OPTIONS') return new Response(null,{status:204,headers});
+  if(request.method!=='POST'||request.headers.get('Content-Type')!=='application/json')return reply({},400);
+  if(!request.body || Number(request.headers.get('content-length'))>1500)return reply({},413);
+  let input;
+  try {
+    const reader=request.body.getReader();let bytes=0,body='';
+    while(true){const {value,done}=await reader.read();if(done)break;
+      if((bytes+=value.length)>1500){await reader.cancel();return reply({},413);}
+      body+=new TextDecoder().decode(value);}
+    input=JSON.parse(body);
+  }catch{return reply({},400);}
+  const {key,scope,round}=input||{};
+  if(typeof key!=='string'||!/^[a-f0-9]{64}$/.test(key)||typeof scope!=='string'||
+    !/^[0-3]:(?:[0-9]|[12][0-9]|3[0-5]):(words|sentences)$/.test(scope)||
+    (round!==undefined&&!validRound(round)))return reply({},400);
+  if(!allowed('global',100)||!allowed('ip:'+request.headers.get('CF-Connecting-IP'),24))return reply({},429);
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key+':'+scope));
+  const owner=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+  const prefix='TutorRoundV1 '+owner+' ';
+  const clean=r=>({id:r.id,at:r.at,order:r.order,missed:r.missed,before:r.before});
+  try {
+    if(!env.MEKO_ROUNDS_PACK||!env.MEKO_ROUNDS_CONVERSATION||!env.MEKO_API_KEY)throw Error();
+    const init=await rpc(env,{jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'tutor-rounds',version:'1.0'}}});
+    const version=init.result.protocolVersion;
+    await rpc(env,{jsonrpc:'2.0',method:'notifications/initialized'},init.session,version);
+    const args={agent_id:'tutor-public-rounds',datapack_id:env.MEKO_ROUNDS_PACK,conversation_id:env.MEKO_ROUNDS_CONVERSATION};
+    if(round)args.text=prefix+JSON.stringify(clean(round));
+    else Object.assign(args,{query:prefix.trim(),limit:50});
+    const call=await rpc(env,{jsonrpc:'2.0',id:2,method:'tools/call',params:{name:round?'memory_add':'memory_search',arguments:args}},init.session,version);
+    if(call.result?.isError)throw Error();
+    const data=JSON.parse(call.result.content.find(c=>c.type==='text').text);
+    if(!data||data.error||data.success===false)throw Error();
+    if(round)return reply({accepted:true});
+    const hits=data.data?.results??data.results??data;
+    if(!Array.isArray(hits))throw Error();
+    const list=new Map();
+    for(const hit of hits){
+      const text=hit.memory||hit.text||hit.data;
+      if(typeof text!=='string'||!text.startsWith(prefix))continue;
+      try{const r=JSON.parse(text.slice(prefix.length));if(validRound(r))list.set(r.id,clean(r));}catch{}
+    }
+    return reply({rounds:[...list.values()].sort((a,b)=>a.at-b.at).slice(-20)});
+  }catch{return reply({error:'Meko unavailable'},503);}
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), origin = request.headers.get('Origin');
     const headers = {'Content-Type':'application/json; charset=utf-8',
       'Access-Control-Allow-Origin':ORIGIN, 'Vary':'Origin', 'Cache-Control':'no-store'};
     if (origin && origin !== ORIGIN) return new Response('Forbidden', {status:403});
-    if (request.method !== 'GET' || !['/api/traces','/api/report'].includes(url.pathname))
+    if (url.pathname === '/api/rounds') return rounds(request,env,headers);
+    if (request.method !== 'GET' || !['/api/traces','/api/report','/api/replay'].includes(url.pathname))
       return new Response(JSON.stringify({error:'Not found'}), {status:404,headers});
     try {
       const cacheKey = new Request(url.origin + url.pathname);
@@ -82,8 +151,9 @@ export default {
         if (cached) return cached;
       } catch { cache = null; }
       const isTrace = url.pathname === '/api/traces';
-      const body = await artifact(env, isTrace ? env.MEKO_DEMO_TRACE_HASH : env.MEKO_DEMO_REPORT_HASH);
-      const response = new Response(isTrace ? JSON.stringify(JSON.parse(body)) : JSON.stringify({report:body}),
+      const replay = url.pathname === '/api/replay';
+      const body = await artifact(env, replay ? env.MEKO_DEMO_REPLAY_HASH : isTrace ? env.MEKO_DEMO_TRACE_HASH : env.MEKO_DEMO_REPORT_HASH, replay);
+      const response = new Response((isTrace || replay) ? JSON.stringify(JSON.parse(body)) : JSON.stringify({report:body}),
         {headers:{...headers, 'Cache-Control':'public, max-age=60'}});
       if (cache && ctx?.waitUntil) ctx.waitUntil(cache.put(cacheKey, response.clone()).catch(() => {}));
       return response;

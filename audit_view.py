@@ -3,10 +3,34 @@ import streamlit as st
 
 from decision_trace import append_trace, audit_report, read_traces, synthetic_traces, trace_json
 from meko_service import call_meko
+from traced_workflow import list_jobs, run_job, replay_workflow
 
 
 def show_audit(lessons):
     st.subheader('Decision audit')
+    st.markdown('### Meko workflow checkpoints')
+    jobs = list_jobs()
+    if jobs:
+        selected_job = st.selectbox('Select a local workflow', jobs,
+            format_func=lambda job: f"{job['lesson']} · {job['id'][:8]} · {job['next']}")
+        if selected_job['next'] != 'done':
+            if st.button('Resume workflow'):
+                try:
+                    with st.spinner('Restoring the Meko checkpoint…'):
+                        run_job(selected_job['id'])
+                    st.success('Workflow completed.')
+                    st.rerun()
+                except Exception:
+                    st.warning('Could not resume. Check your Meko connection and retry.')
+        if st.button('Replay decisions'):
+            try:
+                result = replay_workflow(selected_job['id'])
+                st.json(result)
+                st.caption('Read-only replay of the saved decisions.')
+            except Exception:
+                st.warning('Replay requires a reachable checkpoint with completed decisions.')
+    else:
+        st.info('Complete a practice round to create a Meko workflow checkpoint.')
     st.caption('Decision records are stored locally in .tutor-data. Synthetic examples contain no learner data.')
     if st.button('Run 12 synthetic decisions'):
         for trace in synthetic_traces(lessons):

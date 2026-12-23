@@ -1,0 +1,1969 @@
+[
+  {
+    "workflow_id": "ffe856d8-5942-4b3f-802a-09a174994ac5",
+    "conversation_id": "ffe856d8-5942-4b3f-802a-09a174994ac5",
+    "checkpoint_hash": "5aecef0270cc88c88a67918c7e47cedf410d77670095f4ab3f8a1f8fa243d2f9",
+    "lesson": "Making plans",
+    "direction": "English → Tamil",
+    "replay": {
+      "assessment_matches": true,
+      "learning_matches": true,
+      "score": 5,
+      "total": 6,
+      "active": [
+        "ae2cd5af9a04ca6b"
+      ]
+    },
+    "messages": [
+      {
+        "message_id": "7be95b8037cf8cfce2e47be78d4e8577",
+        "conversation_id": "ffe856d859424b3f802a09a174994ac5",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-00"
+        },
+        "output": {
+          "matches_snapshot": false,
+          "history_used": []
+        },
+        "reasoning": "Retrieved Meko history and retained the snapshot used to display this quiz.",
+        "plan": [
+          "Run retrieve agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "ffe856d8-5942-4b3f-802a-09a174994ac5",
+          "agent": "retrieve",
+          "tools": [
+            "memory_search"
+          ],
+          "elapsed_ms": 1731.64
+        },
+        "created_at": "2026-12-23 17:04:16.047000+00:00"
+      },
+      {
+        "message_id": "2e050734e05c6cedff53711b8d87c5eb",
+        "conversation_id": "ffe856d859424b3f802a09a174994ac5",
+        "input": {
+          "history": [],
+          "review": false,
+          "lesson": "Making plans"
+        },
+        "output": [
+          "ae2cd5af9a04ca6b",
+          "faf62edc52482dd8",
+          "a6f17bc6a7e8f406",
+          "886dae0b8b7e2621",
+          "2f95690bca2da517",
+          "4c69ebe570f4f5e6"
+        ],
+        "reasoning": "Selected items in lesson order.",
+        "plan": [
+          "Run planner agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "ffe856d8-5942-4b3f-802a-09a174994ac5",
+          "agent": "planner",
+          "tools": [],
+          "elapsed_ms": 0.2
+        },
+        "created_at": "2026-12-23 17:04:18.669000+00:00"
+      },
+      {
+        "message_id": "18bd6ce83ccb76a49b32786c48da2c68",
+        "conversation_id": "ffe856d859424b3f802a09a174994ac5",
+        "input": {
+          "answers": [
+            "கடைசி நேரத்தில் ரத்து செய்தல்",
+            "கடைசி நேரத்தில் ரத்து செய்தல்",
+            "சந்திக்கும் நேரத்தை மாற்றுதல்",
+            "என் நேர அட்டவணையைப் பார்த்தல்",
+            "நேரம் இருத்தல்",
+            "உடன் வருதல்"
+          ],
+          "target_column": 1
+        },
+        "output": {
+          "score": 5,
+          "total": 6,
+          "missed": [
+            "ae2cd5af9a04ca6b"
+          ]
+        },
+        "reasoning": "Compared each answer with its lesson translation.",
+        "plan": [
+          "Run assessment agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "ffe856d8-5942-4b3f-802a-09a174994ac5",
+          "agent": "assessment",
+          "tools": [],
+          "elapsed_ms": 0.11
+        },
+        "created_at": "2026-12-23 17:04:21.432000+00:00"
+      },
+      {
+        "message_id": "4544dee83f7040629b235ed30f357c45",
+        "conversation_id": "ffe856d859424b3f802a09a174994ac5",
+        "input": {
+          "previous_mistakes": [],
+          "missed": [
+            "ae2cd5af9a04ca6b"
+          ]
+        },
+        "output": {
+          "active": [
+            "ae2cd5af9a04ca6b"
+          ]
+        },
+        "reasoning": "Added incorrect items and cleared correct retries.",
+        "plan": [
+          "Run learning agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "ffe856d8-5942-4b3f-802a-09a174994ac5",
+          "agent": "learning",
+          "tools": [],
+          "elapsed_ms": 0.11
+        },
+        "created_at": "2026-12-23 17:04:24.104000+00:00"
+      },
+      {
+        "message_id": "84bab59b15846f5a20f58562f596c54c",
+        "conversation_id": "ffe856d859424b3f802a09a174994ac5",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-00",
+          "active": [
+            "ae2cd5af9a04ca6b"
+          ]
+        },
+        "output": {
+          "saved": true
+        },
+        "reasoning": "Checked for an existing workflow memory and saved the learning result.",
+        "plan": [
+          "Run save agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "ffe856d8-5942-4b3f-802a-09a174994ac5",
+          "agent": "save",
+          "tools": [
+            "memory_search",
+            "memory_add"
+          ],
+          "elapsed_ms": 4815.36
+        },
+        "created_at": "2026-12-23 17:04:31.475000+00:00"
+      }
+    ]
+  },
+  {
+    "workflow_id": "adbc7843-e4ae-4738-a7ed-295b413d6af0",
+    "conversation_id": "adbc7843-e4ae-4738-a7ed-295b413d6af0",
+    "checkpoint_hash": "83357461d66b6d2bac9fe416079bb383d7c515ee3c40f901fed6a598e6d07224",
+    "lesson": "Running late",
+    "direction": "English → Telugu",
+    "replay": {
+      "assessment_matches": true,
+      "learning_matches": true,
+      "score": 5,
+      "total": 6,
+      "active": [
+        "e91822870ced4623"
+      ]
+    },
+    "messages": [
+      {
+        "message_id": "f918d521eda219f1d58274d827d0240d",
+        "conversation_id": "adbc7843e4ae4738a7ed295b413d6af0",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-01"
+        },
+        "output": {
+          "matches_snapshot": false,
+          "history_used": [
+            "13a34234e2b82aa0"
+          ]
+        },
+        "reasoning": "Retrieved Meko history and retained the snapshot used to display this quiz.",
+        "plan": [
+          "Run retrieve agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "adbc7843-e4ae-4738-a7ed-295b413d6af0",
+          "agent": "retrieve",
+          "tools": [
+            "memory_search"
+          ],
+          "elapsed_ms": 1747.29
+        },
+        "created_at": "2026-12-23 17:04:13.959000+00:00"
+      },
+      {
+        "message_id": "02c73911f9041ac13865cb97f5960692",
+        "conversation_id": "adbc7843e4ae4738a7ed295b413d6af0",
+        "input": {
+          "history": [
+            "13a34234e2b82aa0"
+          ],
+          "review": true,
+          "lesson": "Running late"
+        },
+        "output": [
+          "13a34234e2b82aa0",
+          "e91822870ced4623",
+          "b326b2996b904096",
+          "da7a3a917ecf769d",
+          "9f78cdb3baaa556b",
+          "d169b21d234f019e"
+        ],
+        "reasoning": "Prioritised prior mistakes.",
+        "plan": [
+          "Run planner agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "adbc7843-e4ae-4738-a7ed-295b413d6af0",
+          "agent": "planner",
+          "tools": [],
+          "elapsed_ms": 0.41
+        },
+        "created_at": "2026-12-23 17:04:16.937000+00:00"
+      },
+      {
+        "message_id": "69561c2ade052739f50969067865dca2",
+        "conversation_id": "adbc7843e4ae4738a7ed295b413d6af0",
+        "input": {
+          "answers": [
+            "ఎవరినైనా వేచి ఉండేలా చేయడం",
+            "ఎవరినైనా వేచి ఉండేలా చేయడం",
+            "ట్రాఫిక్‌లో చిక్కుకోవడం",
+            "దారిలో ఉండడం",
+            "పది నిమిషాల్లో చేరుకోవడం",
+            "అనుకున్నదానికంటే ఎక్కువ సమయం పట్టడం"
+          ],
+          "target_column": 2
+        },
+        "output": {
+          "score": 5,
+          "total": 6,
+          "missed": [
+            "e91822870ced4623"
+          ]
+        },
+        "reasoning": "Compared each answer with its lesson translation.",
+        "plan": [
+          "Run assessment agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "adbc7843-e4ae-4738-a7ed-295b413d6af0",
+          "agent": "assessment",
+          "tools": [],
+          "elapsed_ms": 0.2
+        },
+        "created_at": "2026-12-23 17:04:19.461000+00:00"
+      },
+      {
+        "message_id": "ca227a9e59735be8b52e5c35865a78bf",
+        "conversation_id": "adbc7843e4ae4738a7ed295b413d6af0",
+        "input": {
+          "previous_mistakes": [
+            "13a34234e2b82aa0"
+          ],
+          "missed": [
+            "e91822870ced4623"
+          ]
+        },
+        "output": {
+          "active": [
+            "e91822870ced4623"
+          ]
+        },
+        "reasoning": "Added incorrect items and cleared correct retries.",
+        "plan": [
+          "Run learning agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "adbc7843-e4ae-4738-a7ed-295b413d6af0",
+          "agent": "learning",
+          "tools": [],
+          "elapsed_ms": 0.28
+        },
+        "created_at": "2026-12-23 17:04:21.794000+00:00"
+      },
+      {
+        "message_id": "7e9dd99ca51f1496e14a092a5e4499b4",
+        "conversation_id": "adbc7843e4ae4738a7ed295b413d6af0",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-01",
+          "active": [
+            "e91822870ced4623"
+          ]
+        },
+        "output": {
+          "saved": true
+        },
+        "reasoning": "Checked for an existing workflow memory and saved the learning result.",
+        "plan": [
+          "Run save agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "adbc7843-e4ae-4738-a7ed-295b413d6af0",
+          "agent": "save",
+          "tools": [
+            "memory_search",
+            "memory_add"
+          ],
+          "elapsed_ms": 3028.46
+        },
+        "created_at": "2026-12-23 17:04:27.259000+00:00"
+      }
+    ]
+  },
+  {
+    "workflow_id": "ef86a274-a1c0-43e4-9a0b-507cadd122a5",
+    "conversation_id": "ef86a274-a1c0-43e4-9a0b-507cadd122a5",
+    "checkpoint_hash": "28fdbb1bbf3b396b38535cd0edf493951345dc27e62e541d3fc6855ec1bdd088",
+    "lesson": "At the shop",
+    "direction": "Telugu → Tamil",
+    "replay": {
+      "assessment_matches": true,
+      "learning_matches": true,
+      "score": 5,
+      "total": 6,
+      "active": [
+        "68e828575a0ea47a"
+      ]
+    },
+    "messages": [
+      {
+        "message_id": "908f54070d95448b82a8381841730ad6",
+        "conversation_id": "ef86a274a1c043e49a0b507cadd122a5",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-02"
+        },
+        "output": {
+          "matches_snapshot": false,
+          "history_used": []
+        },
+        "reasoning": "Retrieved Meko history and retained the snapshot used to display this quiz.",
+        "plan": [
+          "Run retrieve agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "ef86a274-a1c0-43e4-9a0b-507cadd122a5",
+          "agent": "retrieve",
+          "tools": [
+            "memory_search"
+          ],
+          "elapsed_ms": 1739.29
+        },
+        "created_at": "2026-12-23 17:04:59.689000+00:00"
+      },
+      {
+        "message_id": "a003a78b73d1d2f4be5cff4f3069657d",
+        "conversation_id": "ef86a274a1c043e49a0b507cadd122a5",
+        "input": {
+          "history": [],
+          "review": false,
+          "lesson": "At the shop"
+        },
+        "output": [
+          "7dfa042435239234",
+          "cbc1a35230f66069",
+          "68e828575a0ea47a",
+          "df662a1143a28d9f",
+          "f7debd66c420bdb3",
+          "60a109064790a277"
+        ],
+        "reasoning": "Selected items in lesson order.",
+        "plan": [
+          "Run planner agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "ef86a274-a1c0-43e4-9a0b-507cadd122a5",
+          "agent": "planner",
+          "tools": [],
+          "elapsed_ms": 0.12
+        },
+        "created_at": "2026-12-23 17:05:02.201000+00:00"
+      },
+      {
+        "message_id": "2cba21578310726ea6cb97df366db567",
+        "conversation_id": "ef86a274a1c043e49a0b507cadd122a5",
+        "input": {
+          "answers": [
+            "விலைகளை ஒப்பிடுதல்",
+            "அணிந்து பார்த்தல்",
+            "விலைகளை ஒப்பிடுதல்",
+            "வேறொரு பிராண்ட்",
+            "வேறொரு அளவில்",
+            "கடந்த வார விலை"
+          ],
+          "target_column": 1
+        },
+        "output": {
+          "score": 5,
+          "total": 6,
+          "missed": [
+            "68e828575a0ea47a"
+          ]
+        },
+        "reasoning": "Compared each answer with its lesson translation.",
+        "plan": [
+          "Run assessment agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "ef86a274-a1c0-43e4-9a0b-507cadd122a5",
+          "agent": "assessment",
+          "tools": [],
+          "elapsed_ms": 0.27
+        },
+        "created_at": "2026-12-23 17:05:04.684000+00:00"
+      },
+      {
+        "message_id": "312bcab1058b2987c2fcb5a0a4daaa14",
+        "conversation_id": "ef86a274a1c043e49a0b507cadd122a5",
+        "input": {
+          "previous_mistakes": [],
+          "missed": [
+            "68e828575a0ea47a"
+          ]
+        },
+        "output": {
+          "active": [
+            "68e828575a0ea47a"
+          ]
+        },
+        "reasoning": "Added incorrect items and cleared correct retries.",
+        "plan": [
+          "Run learning agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "ef86a274-a1c0-43e4-9a0b-507cadd122a5",
+          "agent": "learning",
+          "tools": [],
+          "elapsed_ms": 0.11
+        },
+        "created_at": "2026-12-23 17:05:07.515000+00:00"
+      },
+      {
+        "message_id": "f9953c3567856194dbad975efd631e5e",
+        "conversation_id": "ef86a274a1c043e49a0b507cadd122a5",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-02",
+          "active": [
+            "68e828575a0ea47a"
+          ]
+        },
+        "output": {
+          "saved": true
+        },
+        "reasoning": "Checked for an existing workflow memory and saved the learning result.",
+        "plan": [
+          "Run save agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "ef86a274-a1c0-43e4-9a0b-507cadd122a5",
+          "agent": "save",
+          "tools": [
+            "memory_search",
+            "memory_add"
+          ],
+          "elapsed_ms": 3187.63
+        },
+        "created_at": "2026-12-23 17:05:13.137000+00:00"
+      }
+    ]
+  },
+  {
+    "workflow_id": "e3b29ec9-d8f8-4ae3-90e0-cb8eeb2bbfdd",
+    "conversation_id": "e3b29ec9-d8f8-4ae3-90e0-cb8eeb2bbfdd",
+    "checkpoint_hash": "d9df9c58adc818faf47a973a0d6b8d83973509d3ddb29d2e240add24b2576b48",
+    "lesson": "Returns and refunds",
+    "direction": "Tamil → Telugu",
+    "replay": {
+      "assessment_matches": true,
+      "learning_matches": true,
+      "score": 5,
+      "total": 6,
+      "active": [
+        "c90d91c185b4672a"
+      ]
+    },
+    "messages": [
+      {
+        "message_id": "4ecf1950ffebf7cc14d71788d6da997d",
+        "conversation_id": "e3b29ec9d8f84ae390e0cb8eeb2bbfdd",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-03"
+        },
+        "output": {
+          "matches_snapshot": false,
+          "history_used": [
+            "9afb81839cdaeb54"
+          ]
+        },
+        "reasoning": "Retrieved Meko history and retained the snapshot used to display this quiz.",
+        "plan": [
+          "Run retrieve agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "e3b29ec9-d8f8-4ae3-90e0-cb8eeb2bbfdd",
+          "agent": "retrieve",
+          "tools": [
+            "memory_search"
+          ],
+          "elapsed_ms": 1733.38
+        },
+        "created_at": "2026-12-23 17:05:02.743000+00:00"
+      },
+      {
+        "message_id": "8ed10ca3d677c9c91aa5d7a4012ceeb8",
+        "conversation_id": "e3b29ec9d8f84ae390e0cb8eeb2bbfdd",
+        "input": {
+          "history": [
+            "9afb81839cdaeb54"
+          ],
+          "review": true,
+          "lesson": "Returns and refunds"
+        },
+        "output": [
+          "9afb81839cdaeb54",
+          "e3956a945dbf3ffa",
+          "58522d379604ee14",
+          "c90d91c185b4672a",
+          "09c0c75c3f34b2f8",
+          "834fe4a678c15e8c"
+        ],
+        "reasoning": "Prioritised prior mistakes.",
+        "plan": [
+          "Run planner agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "e3b29ec9-d8f8-4ae3-90e0-cb8eeb2bbfdd",
+          "agent": "planner",
+          "tools": [],
+          "elapsed_ms": 0.34
+        },
+        "created_at": "2026-12-23 17:05:05.224000+00:00"
+      },
+      {
+        "message_id": "ee60ee58c2865c9bdcd366fef806be38",
+        "conversation_id": "e3b29ec9d8f84ae390e0cb8eeb2bbfdd",
+        "input": {
+          "answers": [
+            "వాపసు స్థితి",
+            "వస్తువును తిరిగి ఇవ్వడం",
+            "వేరే సైజుకు మార్చుకోవడం",
+            "వాపసు స్థితి",
+            "వచ్చేసరికే దెబ్బతింది",
+            "కొన్నట్లు రుజువు"
+          ],
+          "target_column": 2
+        },
+        "output": {
+          "score": 5,
+          "total": 6,
+          "missed": [
+            "c90d91c185b4672a"
+          ]
+        },
+        "reasoning": "Compared each answer with its lesson translation.",
+        "plan": [
+          "Run assessment agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "e3b29ec9-d8f8-4ae3-90e0-cb8eeb2bbfdd",
+          "agent": "assessment",
+          "tools": [],
+          "elapsed_ms": 0.15
+        },
+        "created_at": "2026-12-23 17:05:08.082000+00:00"
+      },
+      {
+        "message_id": "0d02bf4dcccbfc15dd85800a06130a60",
+        "conversation_id": "e3b29ec9d8f84ae390e0cb8eeb2bbfdd",
+        "input": {
+          "previous_mistakes": [
+            "9afb81839cdaeb54"
+          ],
+          "missed": [
+            "c90d91c185b4672a"
+          ]
+        },
+        "output": {
+          "active": [
+            "c90d91c185b4672a"
+          ]
+        },
+        "reasoning": "Added incorrect items and cleared correct retries.",
+        "plan": [
+          "Run learning agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "e3b29ec9-d8f8-4ae3-90e0-cb8eeb2bbfdd",
+          "agent": "learning",
+          "tools": [],
+          "elapsed_ms": 0.2
+        },
+        "created_at": "2026-12-23 17:05:10.793000+00:00"
+      },
+      {
+        "message_id": "aabe02715cba4e727f500f8d8b987646",
+        "conversation_id": "e3b29ec9d8f84ae390e0cb8eeb2bbfdd",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-03",
+          "active": [
+            "c90d91c185b4672a"
+          ]
+        },
+        "output": {
+          "saved": true
+        },
+        "reasoning": "Checked for an existing workflow memory and saved the learning result.",
+        "plan": [
+          "Run save agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "e3b29ec9-d8f8-4ae3-90e0-cb8eeb2bbfdd",
+          "agent": "save",
+          "tools": [
+            "memory_search",
+            "memory_add"
+          ],
+          "elapsed_ms": 5207.6
+        },
+        "created_at": "2026-12-23 17:05:18.435000+00:00"
+      }
+    ]
+  },
+  {
+    "workflow_id": "b163a191-6998-4014-a325-a92ea07937f0",
+    "conversation_id": "b163a191-6998-4014-a325-a92ea07937f0",
+    "checkpoint_hash": "593ec0ac6924ad739c32887fb089d87e77dabf7a32030e89e9dc3ede1b199711",
+    "lesson": "Commuting",
+    "direction": "English → Tamil",
+    "replay": {
+      "assessment_matches": true,
+      "learning_matches": true,
+      "score": 5,
+      "total": 6,
+      "active": [
+        "a95245bdf1590dc3"
+      ]
+    },
+    "messages": [
+      {
+        "message_id": "6afa5446d9611cb562b0b2d53a8cfe62",
+        "conversation_id": "b163a19169984014a325a92ea07937f0",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-04"
+        },
+        "output": {
+          "matches_snapshot": false,
+          "history_used": []
+        },
+        "reasoning": "Retrieved Meko history and retained the snapshot used to display this quiz.",
+        "plan": [
+          "Run retrieve agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "b163a191-6998-4014-a325-a92ea07937f0",
+          "agent": "retrieve",
+          "tools": [
+            "memory_search"
+          ],
+          "elapsed_ms": 2129.44
+        },
+        "created_at": "2026-12-23 17:05:48.843000+00:00"
+      },
+      {
+        "message_id": "6be300dab806942b7b06b777b0166f34",
+        "conversation_id": "b163a19169984014a325a92ea07937f0",
+        "input": {
+          "history": [],
+          "review": false,
+          "lesson": "Commuting"
+        },
+        "output": [
+          "589351b21438dc0b",
+          "8ebb5dd3a40f014a",
+          "dbd164d946167935",
+          "5ab70a305241b000",
+          "a95245bdf1590dc3",
+          "ece15ba54dfcc69a"
+        ],
+        "reasoning": "Selected items in lesson order.",
+        "plan": [
+          "Run planner agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "b163a191-6998-4014-a325-a92ea07937f0",
+          "agent": "planner",
+          "tools": [],
+          "elapsed_ms": 0.17
+        },
+        "created_at": "2026-12-23 17:05:51.552000+00:00"
+      },
+      {
+        "message_id": "7d17fec3a9fc3d6f785384742356a668",
+        "conversation_id": "b163a19169984014a325a92ea07937f0",
+        "input": {
+          "answers": [
+            "பேருந்தைத் தவறவிடுதல்",
+            "ரயில் மாறுதல்",
+            "அடுத்த நிறுத்தத்தில் இறங்குதல்",
+            "வாடகைக் காரை முன்பதிவு செய்தல்",
+            "பேருந்தைத் தவறவிடுதல்",
+            "போக்குவரத்து நீண்ட வரிசையில் நிற்கிறது"
+          ],
+          "target_column": 1
+        },
+        "output": {
+          "score": 5,
+          "total": 6,
+          "missed": [
+            "a95245bdf1590dc3"
+          ]
+        },
+        "reasoning": "Compared each answer with its lesson translation.",
+        "plan": [
+          "Run assessment agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "b163a191-6998-4014-a325-a92ea07937f0",
+          "agent": "assessment",
+          "tools": [],
+          "elapsed_ms": 0.09
+        },
+        "created_at": "2026-12-23 17:05:54.196000+00:00"
+      },
+      {
+        "message_id": "2ca2217227aa056e1e420cd48e840f36",
+        "conversation_id": "b163a19169984014a325a92ea07937f0",
+        "input": {
+          "previous_mistakes": [],
+          "missed": [
+            "a95245bdf1590dc3"
+          ]
+        },
+        "output": {
+          "active": [
+            "a95245bdf1590dc3"
+          ]
+        },
+        "reasoning": "Added incorrect items and cleared correct retries.",
+        "plan": [
+          "Run learning agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "b163a191-6998-4014-a325-a92ea07937f0",
+          "agent": "learning",
+          "tools": [],
+          "elapsed_ms": 42.4
+        },
+        "created_at": "2026-12-23 17:05:56.765000+00:00"
+      },
+      {
+        "message_id": "71014181e61489ef6a466d11dee35181",
+        "conversation_id": "b163a19169984014a325a92ea07937f0",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-04",
+          "active": [
+            "a95245bdf1590dc3"
+          ]
+        },
+        "output": {
+          "saved": true
+        },
+        "reasoning": "Checked for an existing workflow memory and saved the learning result.",
+        "plan": [
+          "Run save agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "b163a191-6998-4014-a325-a92ea07937f0",
+          "agent": "save",
+          "tools": [
+            "memory_search",
+            "memory_add"
+          ],
+          "elapsed_ms": 3695.66
+        },
+        "created_at": "2026-12-23 17:06:05.375000+00:00"
+      }
+    ]
+  },
+  {
+    "workflow_id": "843e6a51-69de-4bba-8073-03cc13211c26",
+    "conversation_id": "843e6a51-69de-4bba-8073-03cc13211c26",
+    "checkpoint_hash": "95e62e285ee2af4f203f9e8e7fb379b9deb148dceea5a0333f862738e5897284",
+    "lesson": "At work",
+    "direction": "English → Telugu",
+    "replay": {
+      "assessment_matches": true,
+      "learning_matches": true,
+      "score": 5,
+      "total": 6,
+      "active": [
+        "38396d4ef5756b9c"
+      ]
+    },
+    "messages": [
+      {
+        "message_id": "1acc0e8e4d1abdb2105e8d9d17e9ffb8",
+        "conversation_id": "843e6a5169de4bba807303cc13211c26",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-05"
+        },
+        "output": {
+          "matches_snapshot": false,
+          "history_used": [
+            "166a4bcc2473d84b"
+          ]
+        },
+        "reasoning": "Retrieved Meko history and retained the snapshot used to display this quiz.",
+        "plan": [
+          "Run retrieve agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "843e6a51-69de-4bba-8073-03cc13211c26",
+          "agent": "retrieve",
+          "tools": [
+            "memory_search"
+          ],
+          "elapsed_ms": 2145.44
+        },
+        "created_at": "2026-12-23 17:05:52.482000+00:00"
+      },
+      {
+        "message_id": "843d1a1f48f57dc3cc6845a348cfa6ad",
+        "conversation_id": "843e6a5169de4bba807303cc13211c26",
+        "input": {
+          "history": [
+            "166a4bcc2473d84b"
+          ],
+          "review": true,
+          "lesson": "At work"
+        },
+        "output": [
+          "166a4bcc2473d84b",
+          "e96be27e92612d59",
+          "f9628e643e520ae9",
+          "fb06f13650aeea32",
+          "1e8c805fc4bf914a",
+          "38396d4ef5756b9c"
+        ],
+        "reasoning": "Prioritised prior mistakes.",
+        "plan": [
+          "Run planner agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "843e6a51-69de-4bba-8073-03cc13211c26",
+          "agent": "planner",
+          "tools": [],
+          "elapsed_ms": 0.21
+        },
+        "created_at": "2026-12-23 17:05:54.955000+00:00"
+      },
+      {
+        "message_id": "d0b44576f996099c045a872ca3f9d389",
+        "conversation_id": "843e6a5169de4bba807303cc13211c26",
+        "input": {
+          "answers": [
+            "సమావేశ సమయాన్ని మార్చడం",
+            "ఈమెయిల్ గురించి మళ్లీ అడగడం",
+            "తాజా సమాచారం పంచుకోవడం",
+            "గడువులోగా పూర్తి చేయడం",
+            "బాధ్యత తీసుకోవడం",
+            "సమావేశ సమయాన్ని మార్చడం"
+          ],
+          "target_column": 2
+        },
+        "output": {
+          "score": 5,
+          "total": 6,
+          "missed": [
+            "38396d4ef5756b9c"
+          ]
+        },
+        "reasoning": "Compared each answer with its lesson translation.",
+        "plan": [
+          "Run assessment agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "843e6a51-69de-4bba-8073-03cc13211c26",
+          "agent": "assessment",
+          "tools": [],
+          "elapsed_ms": 0.11
+        },
+        "created_at": "2026-12-23 17:05:59.403000+00:00"
+      },
+      {
+        "message_id": "1cce3f09bad0c36c576593de3907cc60",
+        "conversation_id": "843e6a5169de4bba807303cc13211c26",
+        "input": {
+          "previous_mistakes": [
+            "166a4bcc2473d84b"
+          ],
+          "missed": [
+            "38396d4ef5756b9c"
+          ]
+        },
+        "output": {
+          "active": [
+            "38396d4ef5756b9c"
+          ]
+        },
+        "reasoning": "Added incorrect items and cleared correct retries.",
+        "plan": [
+          "Run learning agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "843e6a51-69de-4bba-8073-03cc13211c26",
+          "agent": "learning",
+          "tools": [],
+          "elapsed_ms": 0.16
+        },
+        "created_at": "2026-12-23 17:06:02.103000+00:00"
+      },
+      {
+        "message_id": "0b976152cff91f10acf3b949f1c7cc09",
+        "conversation_id": "843e6a5169de4bba807303cc13211c26",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-05",
+          "active": [
+            "38396d4ef5756b9c"
+          ]
+        },
+        "output": {
+          "saved": true
+        },
+        "reasoning": "Checked for an existing workflow memory and saved the learning result.",
+        "plan": [
+          "Run save agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "843e6a51-69de-4bba-8073-03cc13211c26",
+          "agent": "save",
+          "tools": [
+            "memory_search",
+            "memory_add"
+          ],
+          "elapsed_ms": 5237.42
+        },
+        "created_at": "2026-12-23 17:06:10.028000+00:00"
+      }
+    ]
+  },
+  {
+    "workflow_id": "1653e7ee-49a5-4025-9fcf-60fd9d5865d0",
+    "conversation_id": "1653e7ee-49a5-4025-9fcf-60fd9d5865d0",
+    "checkpoint_hash": "4bbe01c9fde8ff5cf4d0698dc685423a13f031202aade1612be5458835cfe21f",
+    "lesson": "Phone and internet",
+    "direction": "Telugu → Tamil",
+    "replay": {
+      "assessment_matches": true,
+      "learning_matches": true,
+      "score": 5,
+      "total": 6,
+      "active": [
+        "ae12df5a0774205c"
+      ]
+    },
+    "messages": [
+      {
+        "message_id": "ed42bf63cc0681829451829cc707f328",
+        "conversation_id": "1653e7ee49a540259fcf60fd9d5865d0",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-06"
+        },
+        "output": {
+          "matches_snapshot": false,
+          "history_used": []
+        },
+        "reasoning": "Retrieved Meko history and retained the snapshot used to display this quiz.",
+        "plan": [
+          "Run retrieve agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "1653e7ee-49a5-4025-9fcf-60fd9d5865d0",
+          "agent": "retrieve",
+          "tools": [
+            "memory_search"
+          ],
+          "elapsed_ms": 2022.15
+        },
+        "created_at": "2026-12-23 17:06:41.083000+00:00"
+      },
+      {
+        "message_id": "de63891a757c76cabcc2cae3e55fd573",
+        "conversation_id": "1653e7ee49a540259fcf60fd9d5865d0",
+        "input": {
+          "history": [],
+          "review": false,
+          "lesson": "Phone and internet"
+        },
+        "output": [
+          "ae12df5a0774205c",
+          "795f59b205322b97",
+          "96bbe71c980ffd86",
+          "032d986a593ab8c0",
+          "8f8c8a626fd1f15a",
+          "8af6628671568001"
+        ],
+        "reasoning": "Selected items in lesson order.",
+        "plan": [
+          "Run planner agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "1653e7ee-49a5-4025-9fcf-60fd9d5865d0",
+          "agent": "planner",
+          "tools": [],
+          "elapsed_ms": 0.09
+        },
+        "created_at": "2026-12-23 17:06:43.979000+00:00"
+      },
+      {
+        "message_id": "48e5cb650aee35c014187b28906c0376",
+        "conversation_id": "1653e7ee49a540259fcf60fd9d5865d0",
+        "input": {
+          "answers": [
+            "ஒருவரைக் காத்திருக்க வைத்தல்",
+            "ஒருவரைக் காத்திருக்க வைத்தல்",
+            "இணைப்பு துண்டாதல்",
+            "குரல் செய்தி அனுப்புதல்",
+            "இணைப்பைப் பகிர்தல்",
+            "தொலைபேசியை சார்ஜ் செய்தல்"
+          ],
+          "target_column": 1
+        },
+        "output": {
+          "score": 5,
+          "total": 6,
+          "missed": [
+            "ae12df5a0774205c"
+          ]
+        },
+        "reasoning": "Compared each answer with its lesson translation.",
+        "plan": [
+          "Run assessment agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "1653e7ee-49a5-4025-9fcf-60fd9d5865d0",
+          "agent": "assessment",
+          "tools": [],
+          "elapsed_ms": 0.11
+        },
+        "created_at": "2026-12-23 17:06:46.321000+00:00"
+      },
+      {
+        "message_id": "ebaaae0f38cd4a75c69e75258e9363ef",
+        "conversation_id": "1653e7ee49a540259fcf60fd9d5865d0",
+        "input": {
+          "previous_mistakes": [],
+          "missed": [
+            "ae12df5a0774205c"
+          ]
+        },
+        "output": {
+          "active": [
+            "ae12df5a0774205c"
+          ]
+        },
+        "reasoning": "Added incorrect items and cleared correct retries.",
+        "plan": [
+          "Run learning agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "1653e7ee-49a5-4025-9fcf-60fd9d5865d0",
+          "agent": "learning",
+          "tools": [],
+          "elapsed_ms": 0.11
+        },
+        "created_at": "2026-12-23 17:06:49+00:00"
+      },
+      {
+        "message_id": "c38b6659082c45eb6bee0a5b499b9fe2",
+        "conversation_id": "1653e7ee49a540259fcf60fd9d5865d0",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-06",
+          "active": [
+            "ae12df5a0774205c"
+          ]
+        },
+        "output": {
+          "saved": true
+        },
+        "reasoning": "Checked for an existing workflow memory and saved the learning result.",
+        "plan": [
+          "Run save agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "1653e7ee-49a5-4025-9fcf-60fd9d5865d0",
+          "agent": "save",
+          "tools": [
+            "memory_search",
+            "memory_add"
+          ],
+          "elapsed_ms": 3741
+        },
+        "created_at": "2026-12-23 17:06:55.471000+00:00"
+      }
+    ]
+  },
+  {
+    "workflow_id": "99a63128-2a60-4293-9281-e86fc898554b",
+    "conversation_id": "99a63128-2a60-4293-9281-e86fc898554b",
+    "checkpoint_hash": "33ac81d00128252ffc37aed70a11ad0009db18f6220be0fba5c10ee25f9bf58d",
+    "lesson": "At home",
+    "direction": "Tamil → Telugu",
+    "replay": {
+      "assessment_matches": true,
+      "learning_matches": true,
+      "score": 5,
+      "total": 6,
+      "active": [
+        "752a34f84526d774"
+      ]
+    },
+    "messages": [
+      {
+        "message_id": "f16c385de9272c50bdc751979b7e0233",
+        "conversation_id": "99a631282a6042939281e86fc898554b",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-07"
+        },
+        "output": {
+          "matches_snapshot": false,
+          "history_used": [
+            "190bfb456c3eff9a"
+          ]
+        },
+        "reasoning": "Retrieved Meko history and retained the snapshot used to display this quiz.",
+        "plan": [
+          "Run retrieve agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "99a63128-2a60-4293-9281-e86fc898554b",
+          "agent": "retrieve",
+          "tools": [
+            "memory_search"
+          ],
+          "elapsed_ms": 1919.77
+        },
+        "created_at": "2026-12-23 17:06:42.959000+00:00"
+      },
+      {
+        "message_id": "f6b35febaeb224d05ed761ee4ab562d0",
+        "conversation_id": "99a631282a6042939281e86fc898554b",
+        "input": {
+          "history": [
+            "190bfb456c3eff9a"
+          ],
+          "review": true,
+          "lesson": "At home"
+        },
+        "output": [
+          "190bfb456c3eff9a",
+          "752a34f84526d774",
+          "a240c05f0451399c",
+          "4bc188e5fc339e79",
+          "6d6084b68cf77688",
+          "bbd93e6634d329f3"
+        ],
+        "reasoning": "Prioritised prior mistakes.",
+        "plan": [
+          "Run planner agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "99a63128-2a60-4293-9281-e86fc898554b",
+          "agent": "planner",
+          "tools": [],
+          "elapsed_ms": 0.28
+        },
+        "created_at": "2026-12-23 17:06:45.376000+00:00"
+      },
+      {
+        "message_id": "953c1518ef6e8be1db45f8bac395ccba",
+        "conversation_id": "99a631282a6042939281e86fc898554b",
+        "input": {
+          "answers": [
+            "టేబుల్ మీద ఉన్నవి తీసేయడం",
+            "టేబుల్ మీద ఉన్నవి తీసేయడం",
+            "పాలు అయిపోవడం",
+            "తలుపుకు తాళం వేయకుండా వదిలేయడం",
+            "లైట్లు ఆపడం",
+            "బట్టలు ఆరేయడం"
+          ],
+          "target_column": 2
+        },
+        "output": {
+          "score": 5,
+          "total": 6,
+          "missed": [
+            "752a34f84526d774"
+          ]
+        },
+        "reasoning": "Compared each answer with its lesson translation.",
+        "plan": [
+          "Run assessment agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "99a63128-2a60-4293-9281-e86fc898554b",
+          "agent": "assessment",
+          "tools": [],
+          "elapsed_ms": 0.11
+        },
+        "created_at": "2026-12-23 17:06:48.204000+00:00"
+      },
+      {
+        "message_id": "28a6659da3a1df5ede0822afc4bd9335",
+        "conversation_id": "99a631282a6042939281e86fc898554b",
+        "input": {
+          "previous_mistakes": [
+            "190bfb456c3eff9a"
+          ],
+          "missed": [
+            "752a34f84526d774"
+          ]
+        },
+        "output": {
+          "active": [
+            "752a34f84526d774"
+          ]
+        },
+        "reasoning": "Added incorrect items and cleared correct retries.",
+        "plan": [
+          "Run learning agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "99a63128-2a60-4293-9281-e86fc898554b",
+          "agent": "learning",
+          "tools": [],
+          "elapsed_ms": 0.16
+        },
+        "created_at": "2026-12-23 17:06:50.627000+00:00"
+      },
+      {
+        "message_id": "89d09d75f33b52119127b04ff70dbc92",
+        "conversation_id": "99a631282a6042939281e86fc898554b",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-07",
+          "active": [
+            "752a34f84526d774"
+          ]
+        },
+        "output": {
+          "saved": true
+        },
+        "reasoning": "Checked for an existing workflow memory and saved the learning result.",
+        "plan": [
+          "Run save agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "99a63128-2a60-4293-9281-e86fc898554b",
+          "agent": "save",
+          "tools": [
+            "memory_search",
+            "memory_add"
+          ],
+          "elapsed_ms": 6648.23
+        },
+        "created_at": "2026-12-23 17:07:00.670000+00:00"
+      }
+    ]
+  },
+  {
+    "workflow_id": "a47e9d58-8813-4d0c-bc18-4bb241525f00",
+    "conversation_id": "a47e9d58-8813-4d0c-bc18-4bb241525f00",
+    "checkpoint_hash": "adba3d74098a09ba787577085b895cb84f9b4c7476c7ccf0f242da75c4c857db",
+    "lesson": "At the doctor",
+    "direction": "English → Tamil",
+    "replay": {
+      "assessment_matches": true,
+      "learning_matches": true,
+      "score": 5,
+      "total": 6,
+      "active": [
+        "ada71ac95ae576f1"
+      ]
+    },
+    "messages": [
+      {
+        "message_id": "4c0988a97874ab394873152393d6f118",
+        "conversation_id": "a47e9d5888134d0cbc184bb241525f00",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-08"
+        },
+        "output": {
+          "matches_snapshot": false,
+          "history_used": []
+        },
+        "reasoning": "Retrieved Meko history and retained the snapshot used to display this quiz.",
+        "plan": [
+          "Run retrieve agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "a47e9d58-8813-4d0c-bc18-4bb241525f00",
+          "agent": "retrieve",
+          "tools": [
+            "memory_search"
+          ],
+          "elapsed_ms": 2411.03
+        },
+        "created_at": "2026-12-23 17:07:31.188000+00:00"
+      },
+      {
+        "message_id": "7b81bffd366cd57c57fabf62fab89ce6",
+        "conversation_id": "a47e9d5888134d0cbc184bb241525f00",
+        "input": {
+          "history": [],
+          "review": false,
+          "lesson": "At the doctor"
+        },
+        "output": [
+          "f6933ef57abf1a22",
+          "4e2410f00f6e753b",
+          "ada71ac95ae576f1",
+          "e920a1057894e278",
+          "7d96ae58e7c64785",
+          "c3084997e4a54fc3"
+        ],
+        "reasoning": "Selected items in lesson order.",
+        "plan": [
+          "Run planner agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "a47e9d58-8813-4d0c-bc18-4bb241525f00",
+          "agent": "planner",
+          "tools": [],
+          "elapsed_ms": 0.1
+        },
+        "created_at": "2026-12-23 17:07:33.937000+00:00"
+      },
+      {
+        "message_id": "bb804beae2ba4bf214302fab63de1fb7",
+        "conversation_id": "a47e9d5888134d0cbc184bb241525f00",
+        "input": {
+          "answers": [
+            "தலைசுற்றுதல்",
+            "தொண்டை வலி இருத்தல்",
+            "தலைசுற்றுதல்",
+            "அறிகுறிகளை விவரித்தல்",
+            "மருந்து எடுத்துக்கொள்ளுதல்",
+            "உடல்நிலை மேம்படுதல்"
+          ],
+          "target_column": 1
+        },
+        "output": {
+          "score": 5,
+          "total": 6,
+          "missed": [
+            "ada71ac95ae576f1"
+          ]
+        },
+        "reasoning": "Compared each answer with its lesson translation.",
+        "plan": [
+          "Run assessment agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "a47e9d58-8813-4d0c-bc18-4bb241525f00",
+          "agent": "assessment",
+          "tools": [],
+          "elapsed_ms": 0.09
+        },
+        "created_at": "2026-12-23 17:07:36.396000+00:00"
+      },
+      {
+        "message_id": "fea1cb759ae2615a59bd96868fae4328",
+        "conversation_id": "a47e9d5888134d0cbc184bb241525f00",
+        "input": {
+          "previous_mistakes": [],
+          "missed": [
+            "ada71ac95ae576f1"
+          ]
+        },
+        "output": {
+          "active": [
+            "ada71ac95ae576f1"
+          ]
+        },
+        "reasoning": "Added incorrect items and cleared correct retries.",
+        "plan": [
+          "Run learning agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "a47e9d58-8813-4d0c-bc18-4bb241525f00",
+          "agent": "learning",
+          "tools": [],
+          "elapsed_ms": 0.21
+        },
+        "created_at": "2026-12-23 17:07:38.913000+00:00"
+      },
+      {
+        "message_id": "adbaa83cffc6cfc422d31f68d4f4d69b",
+        "conversation_id": "a47e9d5888134d0cbc184bb241525f00",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-08",
+          "active": [
+            "ada71ac95ae576f1"
+          ]
+        },
+        "output": {
+          "saved": true
+        },
+        "reasoning": "Checked for an existing workflow memory and saved the learning result.",
+        "plan": [
+          "Run save agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "a47e9d58-8813-4d0c-bc18-4bb241525f00",
+          "agent": "save",
+          "tools": [
+            "memory_search",
+            "memory_add"
+          ],
+          "elapsed_ms": 3130.36
+        },
+        "created_at": "2026-12-23 17:07:44.501000+00:00"
+      }
+    ]
+  },
+  {
+    "workflow_id": "702bc27c-74f1-42d9-a173-d715b913b334",
+    "conversation_id": "702bc27c-74f1-42d9-a173-d715b913b334",
+    "checkpoint_hash": "3e8c8550413cf59f2534604d853b1ace17ef1e997d9b011a61630f2da7c4426f",
+    "lesson": "Ordering food",
+    "direction": "English → Telugu",
+    "replay": {
+      "assessment_matches": true,
+      "learning_matches": true,
+      "score": 5,
+      "total": 6,
+      "active": [
+        "0572089f8cca9831"
+      ]
+    },
+    "messages": [
+      {
+        "message_id": "721cda5b0be15150441bb18fa0026fe0",
+        "conversation_id": "702bc27c74f142d9a173d715b913b334",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-09"
+        },
+        "output": {
+          "matches_snapshot": false,
+          "history_used": [
+            "f2e2bbe2483d3e9a"
+          ]
+        },
+        "reasoning": "Retrieved Meko history and retained the snapshot used to display this quiz.",
+        "plan": [
+          "Run retrieve agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "702bc27c-74f1-42d9-a173-d715b913b334",
+          "agent": "retrieve",
+          "tools": [
+            "memory_search"
+          ],
+          "elapsed_ms": 2233.35
+        },
+        "created_at": "2026-12-23 17:07:34.749000+00:00"
+      },
+      {
+        "message_id": "f2c7506287d3a29580741c1f027a40cc",
+        "conversation_id": "702bc27c74f142d9a173d715b913b334",
+        "input": {
+          "history": [
+            "f2e2bbe2483d3e9a"
+          ],
+          "review": true,
+          "lesson": "Ordering food"
+        },
+        "output": [
+          "f2e2bbe2483d3e9a",
+          "0d70daa59800bb00",
+          "7a9ba977bbdeb21f",
+          "0572089f8cca9831",
+          "fb1a0125c9cba6b1",
+          "89e4297a119b1482"
+        ],
+        "reasoning": "Prioritised prior mistakes.",
+        "plan": [
+          "Run planner agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "702bc27c-74f1-42d9-a173-d715b913b334",
+          "agent": "planner",
+          "tools": [],
+          "elapsed_ms": 0.15
+        },
+        "created_at": "2026-12-23 17:07:37.220000+00:00"
+      },
+      {
+        "message_id": "d8c4bd67478d5a7e5cb9a1b3bb74c077",
+        "conversation_id": "702bc27c74f142d9a173d715b913b334",
+        "input": {
+          "answers": [
+            "బిల్లు పంచుకోవడం",
+            "పార్సెల్ ఆర్డర్ చేయడం",
+            "కారం తక్కువగా",
+            "బిల్లు పంచుకోవడం",
+            "ఉల్లిపాయలు లేకుండా",
+            "మళ్లీ నీళ్లు నింపడం"
+          ],
+          "target_column": 2
+        },
+        "output": {
+          "score": 5,
+          "total": 6,
+          "missed": [
+            "0572089f8cca9831"
+          ]
+        },
+        "reasoning": "Compared each answer with its lesson translation.",
+        "plan": [
+          "Run assessment agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "702bc27c-74f1-42d9-a173-d715b913b334",
+          "agent": "assessment",
+          "tools": [],
+          "elapsed_ms": 0.09
+        },
+        "created_at": "2026-12-23 17:07:40.249000+00:00"
+      },
+      {
+        "message_id": "4007ecf59ed39e0b986c3d5e59f36ae8",
+        "conversation_id": "702bc27c74f142d9a173d715b913b334",
+        "input": {
+          "previous_mistakes": [
+            "f2e2bbe2483d3e9a"
+          ],
+          "missed": [
+            "0572089f8cca9831"
+          ]
+        },
+        "output": {
+          "active": [
+            "0572089f8cca9831"
+          ]
+        },
+        "reasoning": "Added incorrect items and cleared correct retries.",
+        "plan": [
+          "Run learning agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "702bc27c-74f1-42d9-a173-d715b913b334",
+          "agent": "learning",
+          "tools": [],
+          "elapsed_ms": 0.22
+        },
+        "created_at": "2026-12-23 17:07:42.766000+00:00"
+      },
+      {
+        "message_id": "5c3046df8894bcb917e4d3b4c234cd60",
+        "conversation_id": "702bc27c74f142d9a173d715b913b334",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-09",
+          "active": [
+            "0572089f8cca9831"
+          ]
+        },
+        "output": {
+          "saved": true
+        },
+        "reasoning": "Checked for an existing workflow memory and saved the learning result.",
+        "plan": [
+          "Run save agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "702bc27c-74f1-42d9-a173-d715b913b334",
+          "agent": "save",
+          "tools": [
+            "memory_search",
+            "memory_add"
+          ],
+          "elapsed_ms": 5667.26
+        },
+        "created_at": "2026-12-23 17:07:50.752000+00:00"
+      }
+    ]
+  },
+  {
+    "workflow_id": "91f82ed8-9b56-4fc5-92cb-fe5dc9ebc205",
+    "conversation_id": "91f82ed8-9b56-4fc5-92cb-fe5dc9ebc205",
+    "checkpoint_hash": "a24e916891f52f3d34d1dc323f001ae508675f082c317c6c4fbc3f1ebfc2e446",
+    "lesson": "Bills and payments",
+    "direction": "Telugu → Tamil",
+    "replay": {
+      "assessment_matches": true,
+      "learning_matches": true,
+      "score": 5,
+      "total": 6,
+      "active": [
+        "b7fcfdf39076bf72"
+      ]
+    },
+    "messages": [
+      {
+        "message_id": "7b32395b64db32dd8990758eb1bdd31f",
+        "conversation_id": "91f82ed89b564fc592cbfe5dc9ebc205",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-10"
+        },
+        "output": {
+          "matches_snapshot": false,
+          "history_used": []
+        },
+        "reasoning": "Retrieved Meko history and retained the snapshot used to display this quiz.",
+        "plan": [
+          "Run retrieve agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "91f82ed8-9b56-4fc5-92cb-fe5dc9ebc205",
+          "agent": "retrieve",
+          "tools": [
+            "memory_search"
+          ],
+          "elapsed_ms": 2194.03
+        },
+        "created_at": "2026-12-23 17:08:22.990000+00:00"
+      },
+      {
+        "message_id": "37f58da79aa684bf760e0c71f2a4a3c8",
+        "conversation_id": "91f82ed89b564fc592cbfe5dc9ebc205",
+        "input": {
+          "history": [],
+          "review": false,
+          "lesson": "Bills and payments"
+        },
+        "output": [
+          "7b322837cc54d6dd",
+          "1aa23fd81366b309",
+          "4b53482e05388d51",
+          "a11d22f7b1ccfac5",
+          "b7fcfdf39076bf72",
+          "92047cc592ec842b"
+        ],
+        "reasoning": "Selected items in lesson order.",
+        "plan": [
+          "Run planner agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "91f82ed8-9b56-4fc5-92cb-fe5dc9ebc205",
+          "agent": "planner",
+          "tools": [],
+          "elapsed_ms": 0.25
+        },
+        "created_at": "2026-12-23 17:08:25.457000+00:00"
+      },
+      {
+        "message_id": "283457634b7bf4e339378471371af04c",
+        "conversation_id": "91f82ed89b564fc592cbfe5dc9ebc205",
+        "input": {
+          "answers": [
+            "பணம் செலுத்துவது தோல்வியடைந்தது",
+            "பிடித்தம் செய்யப்பட்ட தொகை",
+            "கட்டணக் குறிப்பு எண்",
+            "கடைசி கட்டண நாள்",
+            "பணம் செலுத்துவது தோல்வியடைந்தது",
+            "தவணைகளில் செலுத்துதல்"
+          ],
+          "target_column": 1
+        },
+        "output": {
+          "score": 5,
+          "total": 6,
+          "missed": [
+            "b7fcfdf39076bf72"
+          ]
+        },
+        "reasoning": "Compared each answer with its lesson translation.",
+        "plan": [
+          "Run assessment agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "91f82ed8-9b56-4fc5-92cb-fe5dc9ebc205",
+          "agent": "assessment",
+          "tools": [],
+          "elapsed_ms": 0.13
+        },
+        "created_at": "2026-12-23 17:08:28.394000+00:00"
+      },
+      {
+        "message_id": "54153ef5924431c9faaa7753c1b851c5",
+        "conversation_id": "91f82ed89b564fc592cbfe5dc9ebc205",
+        "input": {
+          "previous_mistakes": [],
+          "missed": [
+            "b7fcfdf39076bf72"
+          ]
+        },
+        "output": {
+          "active": [
+            "b7fcfdf39076bf72"
+          ]
+        },
+        "reasoning": "Added incorrect items and cleared correct retries.",
+        "plan": [
+          "Run learning agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "91f82ed8-9b56-4fc5-92cb-fe5dc9ebc205",
+          "agent": "learning",
+          "tools": [],
+          "elapsed_ms": 0.21
+        },
+        "created_at": "2026-12-23 17:08:30.821000+00:00"
+      },
+      {
+        "message_id": "50b805a11246f93a75c19120da96646d",
+        "conversation_id": "91f82ed89b564fc592cbfe5dc9ebc205",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-10",
+          "active": [
+            "b7fcfdf39076bf72"
+          ]
+        },
+        "output": {
+          "saved": true
+        },
+        "reasoning": "Checked for an existing workflow memory and saved the learning result.",
+        "plan": [
+          "Run save agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "91f82ed8-9b56-4fc5-92cb-fe5dc9ebc205",
+          "agent": "save",
+          "tools": [
+            "memory_search"
+          ],
+          "elapsed_ms": 2040.38
+        },
+        "created_at": "2026-12-23 17:08:57.099000+00:00"
+      }
+    ]
+  },
+  {
+    "workflow_id": "c532a3b6-92d6-446b-810a-8f4232c5c99a",
+    "conversation_id": "c532a3b6-92d6-446b-810a-8f4232c5c99a",
+    "checkpoint_hash": "473bacfc735f859f6d9b55fbe00390766e591796187c44ba22f63f7eb5ca4227",
+    "lesson": "Asking for clarification",
+    "direction": "Tamil → Telugu",
+    "replay": {
+      "assessment_matches": true,
+      "learning_matches": true,
+      "score": 5,
+      "total": 6,
+      "active": [
+        "c613e9794b8411ab"
+      ]
+    },
+    "messages": [
+      {
+        "message_id": "32b13d4636677c816c9c98e7bd26b56c",
+        "conversation_id": "c532a3b692d6446b810a8f4232c5c99a",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-11"
+        },
+        "output": {
+          "matches_snapshot": false,
+          "history_used": [
+            "44184dbd70d39b99"
+          ]
+        },
+        "reasoning": "Retrieved Meko history and retained the snapshot used to display this quiz.",
+        "plan": [
+          "Run retrieve agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "c532a3b6-92d6-446b-810a-8f4232c5c99a",
+          "agent": "retrieve",
+          "tools": [
+            "memory_search"
+          ],
+          "elapsed_ms": 2075.3
+        },
+        "created_at": "2026-12-23 17:08:23.439000+00:00"
+      },
+      {
+        "message_id": "35213323a7b671ad0f16f4aa4c3a0730",
+        "conversation_id": "c532a3b692d6446b810a8f4232c5c99a",
+        "input": {
+          "history": [
+            "44184dbd70d39b99"
+          ],
+          "review": true,
+          "lesson": "Asking for clarification"
+        },
+        "output": [
+          "44184dbd70d39b99",
+          "5e2f8c9d80ef5a06",
+          "e5d56901b8d675c9",
+          "412a6ee7f2aff036",
+          "5cd119a4aa06035e",
+          "c613e9794b8411ab"
+        ],
+        "reasoning": "Prioritised prior mistakes.",
+        "plan": [
+          "Run planner agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "c532a3b6-92d6-446b-810a-8f4232c5c99a",
+          "agent": "planner",
+          "tools": [],
+          "elapsed_ms": 0.28
+        },
+        "created_at": "2026-12-23 17:08:26.488000+00:00"
+      },
+      {
+        "message_id": "3d7d082ce5fb91474f3a7e088e7d8e46",
+        "conversation_id": "c532a3b692d6446b810a8f4232c5c99a",
+        "input": {
+          "answers": [
+            "వివరంగా వివరించడం",
+            "మళ్లీ చెప్పడం",
+            "ఇంకా నెమ్మదిగా మాట్లాడడం",
+            "మీ ఉద్దేశం ఏమిటి",
+            "అర్థం కావడం",
+            "వివరంగా వివరించడం"
+          ],
+          "target_column": 2
+        },
+        "output": {
+          "score": 5,
+          "total": 6,
+          "missed": [
+            "c613e9794b8411ab"
+          ]
+        },
+        "reasoning": "Compared each answer with its lesson translation.",
+        "plan": [
+          "Run assessment agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "c532a3b6-92d6-446b-810a-8f4232c5c99a",
+          "agent": "assessment",
+          "tools": [],
+          "elapsed_ms": 0.12
+        },
+        "created_at": "2026-12-23 17:08:30.254000+00:00"
+      },
+      {
+        "message_id": "0a0f4dcbb7ca9970f97e51871e9d411f",
+        "conversation_id": "c532a3b692d6446b810a8f4232c5c99a",
+        "input": {
+          "previous_mistakes": [
+            "44184dbd70d39b99"
+          ],
+          "missed": [
+            "c613e9794b8411ab"
+          ]
+        },
+        "output": {
+          "active": [
+            "c613e9794b8411ab"
+          ]
+        },
+        "reasoning": "Added incorrect items and cleared correct retries.",
+        "plan": [
+          "Run learning agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "c532a3b6-92d6-446b-810a-8f4232c5c99a",
+          "agent": "learning",
+          "tools": [],
+          "elapsed_ms": 0.22
+        },
+        "created_at": "2026-12-23 17:08:32.697000+00:00"
+      },
+      {
+        "message_id": "231ae21bd8161395cbc5f39fc83e8263",
+        "conversation_id": "c532a3b692d6446b810a8f4232c5c99a",
+        "input": {
+          "scope": "synthetic-trace-05920d5f-befc-4008-b332-776c2e71bd5e-11",
+          "active": [
+            "c613e9794b8411ab"
+          ]
+        },
+        "output": {
+          "saved": true
+        },
+        "reasoning": "Checked for an existing workflow memory and saved the learning result.",
+        "plan": [
+          "Run save agent",
+          "Record the result and checkpoint"
+        ],
+        "metadata": {
+          "workflow_id": "c532a3b6-92d6-446b-810a-8f4232c5c99a",
+          "agent": "save",
+          "tools": [
+            "memory_search",
+            "memory_add"
+          ],
+          "elapsed_ms": 4543.96
+        },
+        "created_at": "2026-12-23 17:08:40.228000+00:00"
+      }
+    ]
+  }
+]
