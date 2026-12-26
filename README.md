@@ -43,6 +43,16 @@ The [audit report](evidence/audit-report.md) and
 verified against Meko. Each has five recorded agent turns and a verified
 checkpoint replay. The evidence comes from the dedicated demo datapack.
 
+The public tutor's **Audit → Download Meko audit report** button now retrieves
+this verified report through the read-only `/api/report` endpoint. It includes
+the Meko conversation IDs, checkpoint hashes, and decision explanations.
+The public decision picker and replay example remain separate synthetic demos.
+
+The demo API requires `MEKO_DEMO_VERIFIED_REPORT_HASH` and
+`MEKO_DEMO_VERIFIED_CONVERSATION_ID` in its server-side environment, alongside
+the existing Meko configuration. Keep these settings and the API key out of
+source control.
+
 To generate or resume a synthetic batch, configure your own dedicated demo
 datapack in `.env.public-demo` as `MEKO_DEMO_DATAPACK_ID`, and run
 `python generate_meko_trace_batch.py` in the virtual environment. The script
