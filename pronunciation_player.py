@@ -5,7 +5,7 @@ from functools import lru_cache
 import base64
 import json
 
-import streamlit.components.v1 as components
+import streamlit as st
 
 RECORDINGS = Path(__file__).parent / 'public-review-site' / 'dist'
 
@@ -54,7 +54,7 @@ def show_pronunciation_cards(rows, source, target, pronunciation):
     .pron,.original{opacity:.8}.pron{font-size:.88rem}button{cursor:pointer;border:1px solid #9caeaa88;
     border-radius:20px;padding:6px 10px;margin:3px 4px 0 0;background:#e5f1e8;color:#164332}
     </style></head><body><main>""" + ''.join(cards) + """</main><p id="status" role="status"></p>
-    <script>const recordings = """ + json.dumps(recordings) + """;
+    <script>const recordings = """ + json.dumps(recordings).replace('<', r'\u003c') + """;
     let currentAudio;
     const languages = ['en-IN','ta-IN','te-IN'];
     document.querySelectorAll('button[data-text]').forEach(button => {
@@ -96,4 +96,5 @@ def show_pronunciation_cards(rows, source, target, pronunciation):
       });
     });
     </script></body></html>"""
-    components.html(markup, height=min(620, max(175, ((len(rows) + 1) // 2) * 160 + 35)), scrolling=True)
+    st.iframe(markup, height=min(620, max(175, ((len(rows) + 1) // 2) * 160 + 35)),
+              alt='Pronunciation cards and audio controls')
