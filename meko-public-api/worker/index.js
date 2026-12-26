@@ -42,8 +42,9 @@ async function rpc(env, message, session, version) {
   return {result:body.result, session:sid};
 }
 
-async function artifact(env, hash, replay = false) {
-  const conversation = replay ? env.MEKO_DEMO_REPLAY_CONVERSATION_ID : env.MEKO_DEMO_CONVERSATION_ID;
+async function artifact(env, hash, kind = 'demo') {
+  const conversation = kind === 'replay' ? env.MEKO_DEMO_REPLAY_CONVERSATION_ID :
+    kind === 'verified' ? env.MEKO_DEMO_VERIFIED_CONVERSATION_ID : env.MEKO_DEMO_CONVERSATION_ID;
   if (!env.MEKO_API_KEY || !env.MEKO_DEMO_DATAPACK_ID ||
       !conversation || !/^[a-f0-9]{64}$/.test(hash || '')) throw Error('Configuration missing');
   const init = await rpc(env, {jsonrpc:'2.0', id:1, method:'initialize',
@@ -51,7 +52,7 @@ async function artifact(env, hash, replay = false) {
   const version = init.result.protocolVersion;
   await rpc(env, {jsonrpc:'2.0', method:'notifications/initialized'}, init.session, version);
   const call = await rpc(env, {jsonrpc:'2.0', id:2, method:'tools/call', params:{
-    name:'artifact_get', arguments:{agent_id:replay ? 'language-tutor' : 'language-tutor-public-demo',
+    name:'artifact_get', arguments:{agent_id:kind === 'demo' ? 'language-tutor-public-demo' : 'language-tutor',
       datapack_id:env.MEKO_DEMO_DATAPACK_ID, conversation_id:conversation,
       content_hash:hash}
   }}, init.session, version);
@@ -152,7 +153,9 @@ export default {
       } catch { cache = null; }
       const isTrace = url.pathname === '/api/traces';
       const replay = url.pathname === '/api/replay';
-      const body = await artifact(env, replay ? env.MEKO_DEMO_REPLAY_HASH : isTrace ? env.MEKO_DEMO_TRACE_HASH : env.MEKO_DEMO_REPORT_HASH, replay);
+      const kind = replay ? 'replay' : isTrace ? 'demo' : 'verified';
+      const hash = replay ? env.MEKO_DEMO_REPLAY_HASH : isTrace ? env.MEKO_DEMO_TRACE_HASH : env.MEKO_DEMO_VERIFIED_REPORT_HASH;
+      const body = await artifact(env, hash, kind);
       const response = new Response((isTrace || replay) ? JSON.stringify(JSON.parse(body)) : JSON.stringify({report:body}),
         {headers:{...headers, 'Cache-Control':'public, max-age=60'}});
       if (cache && ctx?.waitUntil) ctx.waitUntil(cache.put(cacheKey, response.clone()).catch(() => {}));
